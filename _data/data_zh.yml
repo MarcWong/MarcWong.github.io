@@ -111,7 +111,7 @@ publications:
         conference: "ACM SIGCHI Conference on Human Factors in Computing Systems"
         venue: "CHI 2024"
         teaser: /assets/images/publications/wang24_chi.png
-        citations: 33
+        citations: 34
 
       - title: "Scanpath Prediction on Information Visualisations"
         link: "https://collaborative-ai.org/publications/wang23_tvcg/"
@@ -119,7 +119,7 @@ publications:
         conference: "IEEE Transactions on Visualization and Computer Graphics, Volume 30, Issue 7, 2023"
         venue: "TVCG"
         teaser: /assets/images/publications/wang23_tvcg.png
-        citations: 46
+        citations: 48
 
       # - title: "ChartOptimiser: Task-driven Optimisation of Chart Designs"
       #   link: "https://arxiv.org/abs/2504.10180"
@@ -143,7 +143,7 @@ publications:
         conference: "Chinese Conference on Pattern Recognition and Computer Vision"
         venue: "PRCV 2018"
         teaser: /assets/images/publications/wang18_prcv.png
-        citations: 156
+        citations: 158
 
 skills:
     servicestitle: 学术服务
