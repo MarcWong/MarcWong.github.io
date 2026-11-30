@@ -1,0 +1,22 @@
+{
+  "name": "marcwong-github-io",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev --ignore-lock",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "devDependencies": {
+    "astro": "^7.4.13",
+    "js-yaml": "^5.5.0",
+    "marked": "^18.3.0",
+    "sass": "^1.108.2"
+  },
+  "allowScripts": {
+    "@parcel/watcher": false
+  }
+}

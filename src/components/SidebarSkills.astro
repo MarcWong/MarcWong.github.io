@@ -1,0 +1,36 @@
+---
+interface Props { skills: any }
+const { skills } = Astro.props;
+---
+{skills && (
+  <div class="skills-container container-block">
+    {skills.language && (
+      <Fragment>
+        <h2 class="container-block-title">{skills.title}</h2>
+        <ul class="list-unstyled sidebar-skillset">
+          {skills.language.map((skill: any) => (
+            <li>
+              <div class="sidebar-skill-name">{skill.name}</div>
+              <div class="sidebar-skill-bar">
+                <div class="sidebar-skill-bar-inner" style={`width: ${skill.level};`}></div>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Fragment>
+    )}
+    {skills.services && (
+      <Fragment>
+        <h2 class="container-block-title">{skills.servicestitle}</h2>
+        <ul class="list-unstyled sidebar-services">
+          {skills.services.map((service: any) => (
+            <li>
+              <div class="sidebar-service-role">{service.role}</div>
+              <div class="sidebar-service-venues" set:html={service.venues}></div>
+            </li>
+          ))}
+        </ul>
+      </Fragment>
+    )}
+  </div>
+)}

@@ -1,0 +1,13 @@
+---
+import SectionTitle from './SectionTitle.astro';
+import { markdown } from '../lib/site';
+
+interface Props { data: any }
+const profile = Astro.props.data['career-profile'];
+---
+{profile && (
+  <section class="section summary-section">
+    <SectionTitle icon="fa-user">{profile.title}</SectionTitle>
+    <div class="summary" set:html={markdown(profile.summary)} />
+  </section>
+)}

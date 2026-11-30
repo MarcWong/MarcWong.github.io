@@ -1,0 +1,45 @@
+---
+import { rootUrl, type Lang } from '../lib/site';
+
+interface Props { sidebar: any; lang: Lang }
+const { sidebar, lang } = Astro.props;
+
+// [data key, icon, href builder, opens in new tab]
+const links: [string, string, (v: string) => string, boolean][] = [
+  ['email', 'fas fa-envelope', (v) => `mailto:${v}`, false],
+  ['phone', 'fas fa-phone', (v) => `tel:${v}`, false],
+  ['address', 'fas fa-address-book', () => 'https://maps.app.goo.gl/1oDusdfJLm5tq7xe8', false],
+  ['timezone', 'fas fa-clock', () => 'https://time.is/Germany', false],
+  ['telegram', 'fab fa-telegram', (v) => `https://t.me/${v}`, true],
+  ['website', 'fas fa-globe-americas', (v) => `http://${v}`, true],
+  ['linkedin', 'fab fa-linkedin', (v) => `https://linkedin.com/in/${v}`, true],
+  ['xing', 'fab fa-xing', (v) => `https://www.xing.com/profile/${v}`, true],
+  ['github', 'fab fa-github', (v) => `http://github.com/${v}`, true],
+  ['gitlab', 'fab fa-gitlab', (v) => `http://gitlab.com/${v}`, true],
+  ['bitbucket', 'fab fa-bitbucket', (v) => `http://bitbucket.com/${v}`, true],
+  ['twitter', 'fab fa-twitter', (v) => `https://twitter.com/${v}`, true],
+  ['stack-overflow', 'fab fa-stack-overflow', (v) => `https://stackoverflow.com/users/${v}`, true],
+  ['codewars', 'fas fa-code', (v) => `https://www.codewars.com/users/${v}/completed_solutions`, true],
+  ['goodreads', 'fab fa-goodreads-g', (v) => `https://www.goodreads.com/user/show/${v}`, true],
+];
+---
+<div class="contact-container container-block">
+  <ul class="list-unstyled contact-list">
+    {links.slice(0, 3).filter(([key]) => sidebar[key]).map(([key, icon, href, blank]) => (
+      <li class={key === 'address' ? 'phone' : key}><i class={icon}></i>
+        <a href={href(sidebar[key])} target={blank ? '_blank' : undefined}>{sidebar[key]}</a>
+      </li>
+    ))}
+    {sidebar.citizenship && <li class="phone"><i class="fas fa-passport"></i> {sidebar.citizenship}</li>}
+    {links.slice(3).filter(([key]) => sidebar[key]).map(([key, icon, href, blank]) => (
+      <li class={key}><i class={icon}></i>
+        <a href={href(sidebar[key])} target={blank ? '_blank' : undefined}>{sidebar[key]}</a>
+      </li>
+    ))}
+    {sidebar.pdf && (
+      <li class="pdf"><i class="fas fa-file-pdf"></i>
+        <a href={rootUrl(sidebar.pdf)} target="_blank">{lang === 'zh' ? '简历（2026年9月更新）' : 'Resume(updated Sept. 2026)'}</a>
+      </li>
+    )}
+  </ul>
+</div><!--//contact-container-->

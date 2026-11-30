@@ -1,0 +1,17 @@
+---
+// Printer-friendly CV: same content as the home page, without page chrome.
+import Default from '../layouts/Default.astro';
+import CareerProfile from '../components/CareerProfile.astro';
+import Education from '../components/Education.astro';
+import Experiences from '../components/Experiences.astro';
+import Publications from '../components/Publications.astro';
+import { dataFor } from '../lib/site';
+
+const d = dataFor('en');
+---
+<Default lang="en" print>
+  <CareerProfile data={d} />
+  {!d.sidebar.education && <Education data={d} variant="section" />}
+  <Experiences data={d} />
+  <Publications data={d} lang="en" />
+</Default>

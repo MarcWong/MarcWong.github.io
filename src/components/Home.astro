@@ -1,0 +1,33 @@
+---
+import CareerProfile from './CareerProfile.astro';
+import Education from './Education.astro';
+import Experiences from './Experiences.astro';
+import Publications from './Publications.astro';
+import SectionTitle from './SectionTitle.astro';
+import { dataFor, type Lang } from '../lib/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = dataFor(lang);
+const zh = lang === 'zh';
+---
+<CareerProfile data={d} />
+
+{!d.sidebar.education && <Education data={d} variant="section" />}
+
+<Experiences data={d} />
+
+<Publications data={d} lang={lang} />
+
+<section class="section memories-teaser-section">
+  <SectionTitle icon="fa-camera">{zh ? '点滴回忆' : 'Memories'}</SectionTitle>
+  <p>{zh ? '来自各地会议、访问交流与实验室之外生活的一些瞬间。' : 'Snapshots from conferences, research stays, and life outside the lab.'}</p>
+  <a class="memories-link" href={zh ? '/zh/memories/' : '/memories/'}>{zh ? '浏览相册' : 'Browse Memories'} &rarr;</a>
+</section>
+
+<section class="section visitors-section">
+  <SectionTitle icon="fa-globe">{zh ? '访客地图' : 'Visitors'}</SectionTitle>
+  <div class="visitors-widget">
+    <script is:inline type="text/javascript" id="mapmyvisitors" src="//mapmyvisitors.com/map.js?d=48wXOEA9PTzpVNtJTNhpDCKxbuGtoS07onDVGivJdPQ&cl=ffffff&w=a"></script>
+  </div>
+</section>

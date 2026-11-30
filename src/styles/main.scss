@@ -1,0 +1,8 @@
+@charset "utf-8";
+
+// Sidebar on the right: résumé column first.
+$resume-order: 1;
+$sidebar-order: 2;
+
+@import "skins/turquoise"; // skin: blue turquoise green berry orange ceramic
+@import "default"; // main partials

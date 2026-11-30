@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # One command to refresh every Google Scholar number on the site, from THIS machine:
 #
-#   1. per-paper citation counts in _data/data.yml and _data/data_zh.yml
+#   1. per-paper citation counts in src/data/data.yml and src/data/data_zh.yml
 #      (scripts/fetch_scholar_citations.py; edits the files, does not commit)
 #   2. the total-citations badge, published to the google-scholar-stats branch
 #      (google_scholar_crawler/main.py)
@@ -22,7 +22,7 @@ branch="google-scholar-stats"
 remote="${SCHOLAR_BADGE_REMOTE:-$(git -C "$repo" remote get-url origin)}"
 export GOOGLE_SCHOLAR_ID="${GOOGLE_SCHOLAR_ID:-X8je0QsAAAAJ}"
 failed=0
-data_hash() { cat "$repo/_data/data.yml" "$repo/_data/data_zh.yml" | shasum; }
+data_hash() { cat "$repo/src/data/data.yml" "$repo/src/data/data_zh.yml" | shasum; }
 data_before="$(data_hash)"
 
 echo "==> 1/2 Per-paper citation counts (data.yml + data_zh.yml)"
@@ -63,6 +63,6 @@ fi
 
 echo
 if [ "$(data_hash)" != "$data_before" ]; then
-  echo "Citation counts changed in _data/data.yml / data_zh.yml; commit them to update the pages."
+  echo "Citation counts changed in src/data/data.yml / data_zh.yml; commit them to update the pages."
 fi
 exit "$failed"

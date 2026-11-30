@@ -1,0 +1,229 @@
+---
+import SectionTitle from './SectionTitle.astro';
+import { loadData, markdown } from '../lib/site';
+
+const { player, matches: rawMatches } = loadData('pool');
+// Dates are "YYYY-MM-DD" in pool.yml; parse them as UTC midnight.
+const matches = rawMatches.map((m: any) => ({ ...m, date: new Date(`${String(m.date).slice(0, 10)}T00:00:00Z`) }));
+const total = matches.length;
+const wins = (list: any[]) => list.filter((m) => m.result === 'W').length;
+const pct = (won: number, played: number) => (played ? (won * 100) / played : 0);
+const round2 = (n: number) => Math.round(n * 100) / 100;
+
+const winCount = wins(matches);
+const lossCount = total - winCount;
+const winPct = pct(winCount, total);
+
+const disciplines = ['8-Ball', '9-Ball', '10-Ball', '14/1'].map((name) => {
+  const played = matches.filter((m: any) => m.discipline === name);
+  const won = wins(played);
+  return { name, played: played.length, won, pct: pct(won, played.length) };
+});
+const [d8, d9, d10, d141] = disciplines;
+
+// Win-loss differential trend: cumulative (W=+1, L=-1) across matches, oldest to newest.
+const chronological = [...matches].reverse();
+let running = 0;
+const diffs = chronological.map((m: any) => (running += m.result === 'W' ? 1 : -1));
+const finalDiff = running;
+const domainMin = Math.min(...diffs, 0) < 0 ? Math.min(...diffs) - 1 : -1;
+const domainMax = Math.max(...diffs, 0) > 0 ? Math.max(...diffs) + 1 : 1;
+const domainRange = domainMax - domainMin;
+
+// pick a "nice" gridline step so the y-axis doesn't get too dense as history grows
+const gridStep = domainRange <= 12 ? 2 : domainRange <= 30 ? 5 : domainRange <= 60 ? 10 : 20;
+
+const left = 42, right = 526, top = 36, bottom = 194;
+const plotW = right - left, plotH = bottom - top;
+const yOf = (v: number) => round2(((domainMax - v) / domainRange) * plotH + top);
+const xOf = (i: number) => round2((total > 1 ? i / (total - 1) : 0) * plotW + left);
+const zeroY = yOf(0);
+const seasonLabelY = top - 14;
+
+const gridValues: number[] = [];
+for (let v = gridStep; v <= domainMax; v += gridStep) gridValues.push(v);
+for (let v = -gridStep; v >= domainMin; v -= gridStep) gridValues.push(v);
+
+const points = diffs.map((v: number, i: number) => [xOf(i), yOf(v)]);
+const trendPoints = points.map(([x, y]: number[]) => `${x},${y}`).join(' ');
+const [lastX, lastY] = points[points.length - 1];
+
+// a season runs September through June the following year
+const seasonOf = (date: Date) => {
+  const start = date.getUTCMonth() + 1 >= 9 ? date.getUTCFullYear() : date.getUTCFullYear() - 1;
+  return `${start}/${start + 1}`;
+};
+const boundaries: number[] = [];
+const seasonLabels: { x: number; label: string }[] = [];
+let seasonStartX = points[0][0];
+let prevSeason = seasonOf(chronological[0].date);
+chronological.forEach((m: any, i: number) => {
+  const season = seasonOf(m.date);
+  if (i > 0 && season !== prevSeason) {
+    const boundary = round2((points[i - 1][0] + points[i][0]) / 2);
+    boundaries.push(boundary);
+    seasonLabels.push({ x: round2((seasonStartX + boundary) / 2), label: prevSeason });
+    seasonStartX = boundary;
+    prevSeason = season;
+  }
+});
+seasonLabels.push({ x: round2((seasonStartX + lastX) / 2), label: prevSeason });
+
+const endpointColor = finalDiff < 0 ? '#d03b3b' : finalDiff > 0 ? '#0ca30c' : '#898781';
+
+// Radar geometry: 4 axes at cardinal points around center (170,170), radius 92
+const cx = 170, cy = 170, maxR = 92;
+const r = (p: number) => (p * maxR) / 100;
+const p8y = cy - r(d8.pct), p9x = cx + r(d9.pct), p10y = cy + r(d10.pct), p141x = cx - r(d141.pct);
+const pctLabel = (p: number) => `${Math.round(p)}%`;
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const formatDate = (date: Date) =>
+  `${String(date.getUTCDate()).padStart(2, '0')} ${MONTHS[date.getUTCMonth()]} ${date.getUTCFullYear()}`;
+---
+<section class="section pool-section">
+
+  <SectionTitle icon="fa-bowling-ball">Pool / Billiard</SectionTitle>
+
+  <div class="pool-header">
+    {player.photo && <img class="pool-photo" src={player.photo} alt={`${player.name} playing pool`} loading="lazy" />}
+    <div class="pool-intro">
+      <div class="intro" set:html={markdown(player.intro)} />
+      <div class="pool-meta">
+        <span><strong>Club:</strong> {player.club} ({player.club_id})</span>
+        <span><strong>Pass-Nr.:</strong> {player.pass_number}</span>
+        <span><strong>DBU-Nr.:</strong> {player.dbu_number}</span>
+      </div>
+      <a class="pool-source-link" href={player.profile_url} target="_blank" rel="noreferrer noopener">
+        View official {player.federation} profile &rarr;
+      </a>
+    </div>
+  </div>
+
+  <div class="stat-tiles">
+    {[[total, 'Matches'], [winCount, 'Wins'], [lossCount, 'Losses'], [pctLabel(winPct), 'Win Rate']].map(([value, name]) => (
+      <div class="stat-tile">
+        <div class="stat-tile-value">{value}</div>
+        <div class="stat-tile-label">{name}</div>
+      </div>
+    ))}
+  </div>
+
+  <div class="pool-chart-card pool-chart-card-wide">
+    <h3 class="pool-chart-title">Win-Loss Differential</h3>
+    <svg class="pool-chart-svg" viewBox="0 0 560 240" width="560" height="240" role="img"
+         aria-label={`Cumulative win-loss differential across ${total} matches, oldest to newest, currently ${finalDiff}`}>
+      {gridValues.map((v) => (
+        <Fragment>
+          <line x1={left} y1={yOf(v)} x2={right} y2={yOf(v)} stroke="#e1e0d9" stroke-width="1"/>
+          <text x={left - 8} y={yOf(v) + 4} text-anchor="end" font-size="9" fill="#898781">{v}</text>
+        </Fragment>
+      ))}
+
+      <!-- zero baseline, more prominent than the regular grid -->
+      <line x1={left} y1={zeroY} x2={right} y2={zeroY} stroke="#c3c2b7" stroke-width="1.5"/>
+      <text x={left - 8} y={zeroY + 4} text-anchor="end" font-size="11" fill="#898781">0</text>
+
+      <!-- axis frame -->
+      <line x1={left} y1={top} x2={left} y2={bottom} stroke="#c3c2b7" stroke-width="1.5"/>
+      <line x1={left} y1={bottom} x2={right} y2={bottom} stroke="#c3c2b7" stroke-width="1.5"/>
+
+      <!-- season boundaries + labels -->
+      {boundaries.map((x) => <line x1={x} y1={top} x2={x} y2={bottom} stroke="#898781" stroke-width="2.5"/>)}
+      {seasonLabels.map(({ x, label }) => (
+        <text x={x} y={seasonLabelY} text-anchor="middle" font-size="11" font-weight="600" fill="#3F4650">{label}</text>
+      ))}
+
+      <polyline points={trendPoints} fill="none" stroke="#3a8a7e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx={lastX} cy={lastY} r="4.5" fill={endpointColor}/>
+    </svg>
+  </div>
+
+  <div class="pool-charts-row">
+    <div class="pool-chart-card">
+      <h3 class="pool-chart-title">Win Rate by Discipline</h3>
+      <svg class="pool-chart-svg" viewBox="0 0 340 340" width="340" height="300" role="img"
+           aria-label={`Win rate by discipline: ${disciplines.map((d) => `${d.name} ${pctLabel(d.pct)}`).join(', ')}`}>
+        <!-- grid rings (25/50/75/100%) -->
+        <polygon points="170,147 193,170 170,193 147,170" fill="none" stroke="#e1e0d9"/>
+        <polygon points="170,124 216,170 170,216 124,170" fill="none" stroke="#e1e0d9"/>
+        <polygon points="170,101 239,170 170,239 101,170" fill="none" stroke="#e1e0d9"/>
+        <polygon points="170,78 262,170 170,262 78,170" fill="none" stroke="#e1e0d9"/>
+        <!-- spokes -->
+        <line x1="170" y1="170" x2="170" y2="78" stroke="#e1e0d9"/>
+        <line x1="170" y1="170" x2="262" y2="170" stroke="#e1e0d9"/>
+        <line x1="170" y1="170" x2="170" y2="262" stroke="#e1e0d9"/>
+        <line x1="170" y1="170" x2="78" y2="170" stroke="#e1e0d9"/>
+        <!-- scale ticks along top spoke -->
+        <text x="176" y="150" font-size="8" fill="#898781">25</text>
+        <text x="176" y="127" font-size="8" fill="#898781">50</text>
+        <text x="176" y="104" font-size="8" fill="#898781">75</text>
+        <text x="176" y="81" font-size="8" fill="#898781">100</text>
+        <!-- data polygon -->
+        <polygon points={`170,${p8y} ${p9x},170 170,${p10y} ${p141x},170`}
+                 fill="#3a8a7e" fill-opacity="0.25" stroke="#3a8a7e" stroke-width="2"/>
+        <circle cx="170" cy={p8y} r="4" fill="#3a8a7e"/>
+        <circle cx={p9x} cy="170" r="4" fill="#3a8a7e"/>
+        <circle cx="170" cy={p10y} r="4" fill="#3a8a7e"/>
+        <circle cx={p141x} cy="170" r="4" fill="#3a8a7e"/>
+        <!-- axis labels: name + win rate -->
+        <text x="170" y="46" text-anchor="middle" font-size="12" font-weight="600" fill="#3F4650">8-Ball</text>
+        <text x="170" y="61" text-anchor="middle" font-size="11" fill="#898781">{pctLabel(d8.pct)}</text>
+
+        <text x="270" y="166" text-anchor="start" font-size="12" font-weight="600" fill="#3F4650">9-Ball</text>
+        <text x="270" y="181" text-anchor="start" font-size="11" fill="#898781">{pctLabel(d9.pct)}</text>
+
+        <text x="170" y="282" text-anchor="middle" font-size="12" font-weight="600" fill="#3F4650">10-Ball</text>
+        <text x="170" y="297" text-anchor="middle" font-size="11" fill="#898781">{pctLabel(d10.pct)}</text>
+
+        <text x="70" y="166" text-anchor="end" font-size="12" font-weight="600" fill="#3F4650">14/1</text>
+        <text x="70" y="181" text-anchor="end" font-size="11" fill="#898781">{pctLabel(d141.pct)}</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="pool-table-wrap">
+    <table class="pool-table discipline-table">
+      <thead>
+        <tr><th>Discipline</th><th>Played</th><th>Won</th><th>Lost</th><th>Win %</th></tr>
+      </thead>
+      <tbody>
+        {disciplines.map((d) => (
+          <tr>
+            <td>{d.name}{d.name === '14/1' && <Fragment> <span class="text-muted">(Straight Pool)</span></Fragment>}</td>
+            <td>{d.played}</td>
+            <td>{d.won}</td>
+            <td>{d.played - d.won}</td>
+            <td>{pctLabel(d.pct)}</td>
+          </tr>
+        ))}
+        <tr class="total-row">
+          <td>Total</td><td>{total}</td><td>{winCount}</td><td>{lossCount}</td><td>{pctLabel(winPct)}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="pool-chart-title">Match History <span class="text-muted">({total} matches, score shown as mine&ndash;opponent's)</span></h3>
+  <div class="pool-table-wrap">
+    <table class="pool-table match-table">
+      <thead>
+        <tr><th>Date</th><th>Opponent</th><th>Team</th><th>Discipline</th><th>League</th><th>Score</th><th>Result</th></tr>
+      </thead>
+      <tbody>
+        {matches.map((m: any) => (
+          <tr>
+            <td>{formatDate(m.date)}</td>
+            <td>{m.opponent}</td>
+            <td>{m.team}</td>
+            <td>{m.discipline}</td>
+            <td><span class={`badge ${m.league === 'Bezirksliga' ? 'badge-league-bezirk' : 'badge-league-kreis'}`}>{m.league}</span></td>
+            <td class="score-cell">{m.score}</td>
+            <td>{m.result === 'W' ? <span class="badge badge-win">W</span> : <span class="badge badge-loss">L</span>}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+</section>

@@ -1,0 +1,28 @@
+---
+import SectionTitle from './SectionTitle.astro';
+import Lightbox from './Lightbox.astro';
+import { markdown, type Lang } from '../lib/site';
+
+interface Props { data: any; lang: Lang }
+const { data: d, lang } = Astro.props;
+const memories = d.memories;
+---
+{memories && (
+  <section class="section summary-section">
+    <SectionTitle icon="fa-camera">{memories.title}</SectionTitle>
+
+    {memories.intro && <div class="intro" set:html={markdown(memories.intro)} />}
+
+    <div class="memories-gallery">
+      {memories.images.map((image: any) => (
+        <figure class="memory-card">
+          <img src={image.name} alt={image.desp} loading="lazy" tabindex="0" role="button"
+               aria-label={lang === 'zh' ? `查看大图：${image.desp}` : `View full-size photo: ${image.desp}`} />
+          <figcaption class="memory-desp">{image.desp}</figcaption>
+        </figure>
+      ))}
+    </div>
+
+    <Lightbox id="memories-lightbox" lang={lang} />
+  </section>
+)}

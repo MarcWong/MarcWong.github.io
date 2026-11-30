@@ -1,0 +1,24 @@
+---
+import SectionTitle from './SectionTitle.astro';
+import { markdown } from '../lib/site';
+
+interface Props { data: any }
+const experiences = Astro.props.data.experiences;
+---
+{experiences && (
+  <section class="section experiences-section">
+    <SectionTitle icon="fa-briefcase">{experiences.title}</SectionTitle>
+    {experiences.info.map((experience: any) => (
+      <div class="item">
+        <div class="meta">
+          <div class="upper-row">
+            <h3 class="job-title">{experience.role}</h3>
+            <div class="time">{experience.time}</div>
+          </div>
+          <div class="company">{experience.company}</div>
+        </div>
+        {experience.details && <div class="details" set:html={markdown(experience.details)} />}
+      </div>
+    ))}
+  </section>
+)}

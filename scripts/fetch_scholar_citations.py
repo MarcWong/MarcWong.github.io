@@ -5,8 +5,8 @@ them back into the site data files (the `citations:` field under each paper in
 `publications.papers`). Citations >10 trigger the badge in publications.html,
 so by default only counts above that threshold are written.
 
-The English file (_data/data.yml) is the source of truth. The Chinese page
-(_data/data_zh.yml) mirrors it: before citations are written, the whole
+The English file (src/data/data.yml) is the source of truth. The Chinese page
+(src/data/data_zh.yml) mirrors it: before citations are written, the whole
 `publications.papers` block is copied from the English file into the Chinese
 one (paper entries are untranslated English), so both sites always show the
 same papers and the same counts. Translated text elsewhere in the Chinese file
@@ -22,7 +22,7 @@ Options:
                         Use --min -1 to write every matched paper.
     --data PATH         Data file to update; repeat for several. The first one
                         is the source of truth, the rest mirror it. Default:
-                        _data/data.yml then _data/data_zh.yml.
+                        src/data/data.yml then src/data/data_zh.yml.
     --no-sync           Don't copy publications.papers from the first file into
                         the others; just update citations in each file.
     --no-fetch          Skip Google Scholar entirely; only sync and check drift.
@@ -58,8 +58,8 @@ URL_TEMPLATE = (
 )
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_DATA = [
-    REPO_ROOT / "_data" / "data.yml",  # English, source of truth
-    REPO_ROOT / "_data" / "data_zh.yml",  # Chinese, mirrors the English papers
+    REPO_ROOT / "src" / "data" / "data.yml",  # English, source of truth
+    REPO_ROOT / "src" / "data" / "data_zh.yml",  # Chinese, mirrors the English papers
 ]
 
 

@@ -1,0 +1,37 @@
+---
+import Contact from './Contact.astro';
+import Education from './Education.astro';
+import SidebarSkills from './SidebarSkills.astro';
+import type { Lang } from '../lib/site';
+
+interface Props { data: any; lang: Lang }
+const { data: d, lang } = Astro.props;
+const sidebar = d.sidebar;
+const interests = sidebar.interests;
+---
+<div class="sidebar-wrapper">
+
+  <div class="profile-container">
+    {sidebar.avatar && <img class="avatar" src={`/assets/images/${sidebar.avatar}`} alt="profile picture" />}
+    {sidebar.name && <h1 class="name">{sidebar.name}</h1>}
+    {sidebar.tagline && <h3 class="tagline">{sidebar.tagline}</h3>}
+  </div><!--//profile-container-->
+
+  <Contact sidebar={sidebar} lang={lang} />
+
+  {sidebar.education && <Education data={d} variant="sidebar" />}
+
+  <SidebarSkills skills={d.skills} />
+
+  {interests && (
+    <div class="interests-container container-block">
+      <h2 class="container-block-title">{interests.title}</h2>
+      <ul class="list-unstyled interests-list">
+        {interests.info.map((interest: any) => (
+          <li>{interest.link ? <a href={interest.link}>{interest.item}</a> : interest.item}</li>
+        ))}
+      </ul>
+    </div>
+  )}
+
+</div><!--//sidebar-wrapper-->

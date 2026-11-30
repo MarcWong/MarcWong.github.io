@@ -1,0 +1,48 @@
+---
+import { markdown } from '../lib/site';
+
+interface Props { data: any; variant: 'sidebar' | 'section' }
+const { data: d, variant } = Astro.props;
+const education = d.education;
+---
+{education && variant === 'sidebar' && (
+  <div class="education-container container-block">
+    <h2 class="container-block-title">{education.title}</h2>
+    {education.info.map((graduation: any) => (
+      <div class="item">
+        <h4 class="degree">
+          {graduation.degree}
+          {graduation.honor && <i class="fas fa-award degree-honor" title={graduation.honor} aria-label={graduation.honor}></i>}
+        </h4>
+        <h5 class="meta">{graduation.university}</h5>
+        <div class="time">{graduation.time}</div>
+      </div>
+    ))}
+  </div>
+)}
+{education && variant === 'section' && (
+  <section class="section educations-section">
+    <h2 class="section-title">
+      <span class="fa-stack fa-xs">
+        <i class="fas fa-circle fa-stack-2x"></i>
+        <i class="fas fa-graduation-cap fa-stack-1x fa-inverse"></i>
+      </span>
+      {education.title}
+    </h2>
+    {education.info.map((graduation: any) => (
+      <div class="item">
+        <div class="meta">
+          <div class="upper-row">
+            <h3 class="degree">
+              {graduation.degree}
+              {graduation.honor && <i class="fas fa-award degree-honor" title={graduation.honor} aria-label={graduation.honor}></i>}
+            </h3>
+            <div class="time">{graduation.time}</div>
+          </div>
+          <div class="university">{graduation.university}</div>
+        </div>
+        {graduation.details && <div class="details" set:html={markdown(graduation.details)} />}
+      </div>
+    ))}
+  </section>
+)}

@@ -1,0 +1,14 @@
+---
+import type { Lang } from '../lib/site';
+
+interface Props { id: string; lang: Lang; item?: 'photo' | 'image' }
+const { id, lang, item = 'photo' } = Astro.props;
+const zh = lang === 'zh';
+---
+<div class="lightbox" id={id} aria-hidden="true">
+  <button type="button" class="lightbox-close" aria-label={zh ? '关闭' : 'Close'}>&times;</button>
+  <button type="button" class="lightbox-prev" aria-label={zh ? '上一张' : `Previous ${item}`}>&lsaquo;</button>
+  <img class="lightbox-image" src="" alt="" />
+  <button type="button" class="lightbox-next" aria-label={zh ? '下一张' : `Next ${item}`}>&rsaquo;</button>
+  <div class="lightbox-caption"></div>
+</div>

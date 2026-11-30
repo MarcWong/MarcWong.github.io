@@ -1,11 +1,8 @@
-# Cache
-_site/
-.sass-cache/
-.jekyll-metadata
-.jekyll-cache
+# Build output and dependencies
+dist/
+node_modules/
+.astro/
 .DS_Store
-vendor/
-Gemfile.lock
 .claude/
 __pycache__
 

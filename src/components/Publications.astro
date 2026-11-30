@@ -1,0 +1,83 @@
+---
+import SectionTitle from './SectionTitle.astro';
+import Lightbox from './Lightbox.astro';
+import { markdown, type Lang } from '../lib/site';
+
+interface Props { data: any; lang: Lang }
+const { data: d, lang } = Astro.props;
+const publications = d.publications;
+const zh = lang === 'zh';
+const label = zh
+  ? { pdf: 'PDF', code: '代码', web: '主页', copy: '复制', copied: '已复制', zoom: '查看大图' }
+  : { pdf: 'PDF', code: 'Code', web: 'Website', copy: 'Copy', copied: 'Copied', zoom: 'View larger image' };
+const scholarUrl = publications?.scholar_url || 'https://scholar.google.com/';
+---
+{publications && (
+  <section class="section publications-section">
+    <SectionTitle icon="fa-file-alt">{publications.title}</SectionTitle>
+
+    {publications.intro && <div class="intro" set:html={markdown(publications.intro)} />}
+
+    {publications.scholar_badge_url && (
+      <div class="scholar-badge">
+        <a href={scholarUrl} target="_blank" rel="noopener">
+          <img src={publications.scholar_badge_url} alt={zh ? 'Google Scholar 总引用量' : 'Google Scholar total citations'} />
+        </a>
+      </div>
+    )}
+
+    <div class="publication-list">
+      {publications.papers.map((publication: any, i: number) => (
+        <article class="publication-item">
+          <div class="publication-aside">
+            {publication.venue && <span class="publication-venue">{publication.venue}</span>}
+            {publication.teaser && (
+              <button type="button" class="publication-teaser" aria-label={`${label.zoom}: ${publication.title}`}>
+                <img src={publication.teaser} alt={publication.title} loading="lazy" />
+              </button>
+            )}
+          </div>
+
+          <div class="publication-body">
+            <h3 class="publication-title">
+              {publication.link
+                ? <a href={publication.link} target="_blank" rel="noopener">{publication.title}</a>
+                : publication.title}
+            </h3>
+            <div class="publication-authors" set:html={publication.authors} />
+
+            <div class="publication-actions">
+              {publication.bibtex && (
+                <button type="button" class="publication-btn publication-bib-toggle"
+                        aria-expanded="false" aria-controls={`bib-${i + 1}`}>
+                  Bib <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                </button>
+              )}
+              {publication.pdf && <a class="publication-btn" href={publication.pdf} target="_blank" rel="noopener">{label.pdf}</a>}
+              {publication.code && <a class="publication-btn" href={publication.code} target="_blank" rel="noopener">{label.code}</a>}
+              {publication.link && <a class="publication-btn" href={publication.link} target="_blank" rel="noopener">{label.web}</a>}
+              {publication.citations > 10 && (
+                <a class="publication-citations" href={scholarUrl} target="_blank" rel="noopener"
+                   title={zh ? `被引用 ${publication.citations} 次 (Google Scholar)` : `Cited by ${publication.citations} (Google Scholar)`}>
+                  <i class="fas fa-quote-right" aria-hidden="true"></i>
+                  <span>{zh ? `被引 ${publication.citations}` : `Cited by ${publication.citations}`}</span>
+                </a>
+              )}
+            </div>
+
+            {publication.bibtex && (
+              <div class="publication-bib" id={`bib-${i + 1}`} hidden>
+                <button type="button" class="publication-bib-copy" data-label={label.copy} data-done={label.copied}>
+                  <i class="far fa-copy" aria-hidden="true"></i> <span>{label.copy}</span>
+                </button>
+                <pre><code>{publication.bibtex.trim()}</code></pre>
+              </div>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <Lightbox id="publications-lightbox" lang={lang} item="image" />
+  </section>
+)}

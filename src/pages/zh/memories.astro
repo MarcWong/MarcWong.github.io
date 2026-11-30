@@ -1,0 +1,11 @@
+---
+import Default from '../../layouts/Default.astro';
+import Memories from '../../components/Memories.astro';
+import { dataFor } from '../../lib/site';
+---
+<Default lang="zh" title="点滴回忆" altUrl="/memories/">
+  <div class="memories-page-back" style="margin-bottom: 16px;">
+    <a class="memories-link" href="/zh/">&larr; 返回首页</a>
+  </div>
+  <Memories data={dataFor('zh')} lang="zh" />
+</Default>
