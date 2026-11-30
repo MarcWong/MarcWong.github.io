@@ -4,6 +4,13 @@ on:
   push:
     branches: [master]
   workflow_dispatch: {}
+  # Called by scholar_citations.yml after it commits new counts.
+  workflow_call:
+    inputs:
+      ref:
+        description: Commit to build (defaults to the triggering commit)
+        type: string
+        required: false
 
 permissions:
   contents: read
@@ -20,6 +27,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
 
       - uses: actions/setup-node@v4
         with:

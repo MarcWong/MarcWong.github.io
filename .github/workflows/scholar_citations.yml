@@ -1,0 +1,80 @@
+name: Update Google Scholar citations
+
+# Daily: refresh per-paper counts in src/data/*.yml and the total-citations
+# badge. Google blocks GitHub's servers, so Scholar is read through SerpAPI
+# (repository secret SERPAPI_KEY; one search credit per run).
+on:
+  schedule:
+    - cron: "23 4 * * *" # 04:23 UTC every day
+  workflow_dispatch: {}
+
+concurrency:
+  group: scholar-citations
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    outputs:
+      deploy_ref: ${{ steps.commit.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch citations from Google Scholar (SerpAPI)
+        env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+        run: python3 scripts/fetch_scholar_citations.py --source serpapi --badge-dir "$RUNNER_TEMP/badge"
+
+      - name: Commit changed per-paper counts
+        id: commit
+        run: |
+          if git diff --quiet -- src/data; then
+            echo "Per-paper counts unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data
+          git commit -m "Update citation counts"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+        with:
+          ref: google-scholar-stats
+          path: badge-branch
+
+      - name: Publish total-citations badge data
+        working-directory: badge-branch
+        run: |
+          cp "$RUNNER_TEMP"/badge/gs_data.json "$RUNNER_TEMP"/badge/gs_data_shieldsio.json .
+          if git diff --quiet -- gs_data_shieldsio.json; then
+            echo "Badge already shows the current count."
+            exit 0
+          fi
+          count="$(python3 -c 'import json; print(json.load(open("gs_data_shieldsio.json"))["message"])')"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add gs_data.json gs_data_shieldsio.json
+          git commit -m "Update citation data: $count"
+          git push origin HEAD:google-scholar-stats
+
+  # Pushes made with GITHUB_TOKEN don't trigger deploy.yml, so redeploy here.
+  deploy:
+    needs: update
+    if: needs.update.outputs.deploy_ref != ''
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy.yml
+    with:
+      ref: ${{ needs.update.outputs.deploy_ref }}

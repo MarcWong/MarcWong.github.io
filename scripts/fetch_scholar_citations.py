@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """
-Fetch per-paper citation counts from a public Google Scholar profile and write
-them back into the site data files (the `citations:` field under each paper in
-`publications.papers`). Citations >10 trigger the badge in publications.html,
-so by default only counts above that threshold are written.
+Fetch citation counts from a Google Scholar profile and write them back into
+the site data files (the `citations:` field under each paper in
+`publications.papers`). Citations >10 trigger the "Cited by" label in
+src/components/Publications.astro, so by default only counts above that
+threshold are written. With --badge-dir, the profile's total citations,
+h-index and i10-index are also written as JSON for the shields.io badge.
 
 The English file (src/data/data.yml) is the source of truth. The Chinese page
 (src/data/data_zh.yml) mirrors it: before citations are written, the whole
@@ -27,11 +29,20 @@ Options:
                         the others; just update citations in each file.
     --no-fetch          Skip Google Scholar entirely; only sync and check drift.
     --match-ratio R     Fuzzy title match threshold, 0-1 (default 0.85).
+    --source S          Where to read Scholar from: "serpapi", "scrape", or
+                        "auto" (default: serpapi if SERPAPI_KEY is set).
+    --badge-dir DIR     Also write gs_data.json and gs_data_shieldsio.json
+                        (total citations for the shields.io badge) into DIR.
+
+Sources:
+    - serpapi: SerpAPI's Google Scholar Author API (https://serpapi.com),
+      key in the SERPAPI_KEY environment variable. Works from anywhere,
+      including GitHub Actions; one profile = one search credit.
+    - scrape: requests the public profile page directly. Google blocks
+      datacenter IPs (GitHub Actions gets HTTP 403) and serves a CAPTCHA
+      after repeated calls, so only use it sparingly from a home IP.
 
 Notes:
-    - Scholar has no public API. This scrapes the public profile page.
-    - Scholar may rate-limit / show a CAPTCHA after repeated calls.
-      Run sparingly (e.g. once a month) from a residential IP.
     - Matching is by title, normalised and fuzzy-compared. Papers that don't
       match anything on the profile are reported and left untouched, as are
       commented-out entries in the data files.
@@ -41,9 +52,14 @@ from __future__ import annotations
 
 import argparse
 import html
+import json
+import os
 import re
 import sys
+import urllib.error
+import urllib.parse
 import urllib.request
+from datetime import datetime, timezone
 from difflib import SequenceMatcher
 from pathlib import Path
 
@@ -56,6 +72,7 @@ URL_TEMPLATE = (
     "https://scholar.google.com/citations?"
     "user={user}&hl=en&cstart=0&pagesize=200"
 )
+SERPAPI_URL = "https://serpapi.com/search.json"
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_DATA = [
     REPO_ROOT / "src" / "data" / "data.yml",  # English, source of truth
@@ -63,13 +80,36 @@ DEFAULT_DATA = [
 ]
 
 
+class FetchError(Exception):
+    """Scholar could not be read; the message says why."""
+
+
 # --------------------------------------------------------------------------- #
-# Google Scholar
+# Google Scholar: scraping the public profile page
 # --------------------------------------------------------------------------- #
 def fetch(user_id: str) -> str:
     req = urllib.request.Request(URL_TEMPLATE.format(user=user_id), headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=20) as resp:
         return resp.read().decode("utf-8", errors="replace")
+
+
+def parse_totals(page: str) -> dict | None:
+    # The "Cited by" box lists six numbers: citations, h-index, i10-index,
+    # each as (all, since-year) pairs.
+    cells = re.findall(r'class="gsc_rsb_std">(\d+)<', page)
+    if len(cells) < 6:
+        return None
+    return {"citedby": int(cells[0]), "hindex": int(cells[2]), "i10index": int(cells[4])}
+
+
+def scrape(user_id: str):
+    try:
+        page = fetch(user_id)
+    except (OSError, ValueError) as e:  # URLError/HTTPError/timeout are OSErrors
+        raise FetchError(f"Could not read the Scholar profile: {e}") from e
+    if "captcha" in page.lower() or "unusual traffic" in page.lower():
+        raise FetchError("Scholar served a CAPTCHA. Try again later.")
+    return parse(page), parse_totals(page)
 
 
 def parse(page: str) -> list[tuple[int, str, str]]:
@@ -90,6 +130,60 @@ def parse(page: str) -> list[tuple[int, str, str]]:
         year = year_m.group(1).strip() if year_m else ""
         out.append((cites, year, title))
     return out
+
+
+# --------------------------------------------------------------------------- #
+# Google Scholar: SerpAPI
+# --------------------------------------------------------------------------- #
+def serpapi(user_id: str, key: str):
+    """Return (articles, totals) from SerpAPI's google_scholar_author engine."""
+    articles: list[tuple[int, str, str]] = []
+    totals = None
+    start = 0
+    while True:
+        query = urllib.parse.urlencode({
+            "engine": "google_scholar_author", "author_id": user_id, "hl": "en",
+            "num": 100, "start": start, "api_key": key,
+        })
+        try:
+            with urllib.request.urlopen(f"{SERPAPI_URL}?{query}", timeout=60) as resp:
+                data = json.load(resp)
+        except urllib.error.HTTPError as e:
+            try:
+                detail = json.load(e).get("error", e.reason)
+            except ValueError:
+                detail = e.reason
+            raise FetchError(f"SerpAPI request failed: HTTP {e.code}: {detail}") from e
+        except (OSError, ValueError) as e:
+            raise FetchError(f"SerpAPI request failed: {e}") from e
+        if data.get("error"):
+            raise FetchError(f"SerpAPI error: {data['error']}")
+
+        if totals is None:
+            table = {k: v for row in data.get("cited_by", {}).get("table", []) for k, v in row.items()}
+            if "citations" in table:
+                totals = {
+                    "citedby": int(table["citations"]["all"]),
+                    "hindex": int(table.get("h_index", {}).get("all", 0)),
+                    "i10index": int(table.get("i10_index", {}).get("all", 0)),
+                }
+        page = data.get("articles", [])
+        for a in page:
+            cites = (a.get("cited_by") or {}).get("value") or 0
+            articles.append((int(cites), str(a.get("year", "")), a.get("title", "")))
+        # Profiles with more than 100 papers come back in pages of 100.
+        if len(page) < 100 or not data.get("serpapi_pagination", {}).get("next"):
+            return articles, totals
+        start += 100
+
+
+def write_badge(directory: Path, totals: dict) -> None:
+    """gs_data.json and the shields.io endpoint payload read by the badge."""
+    directory.mkdir(parents=True, exist_ok=True)
+    stats = {**totals, "updated": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    (directory / "gs_data.json").write_text(json.dumps(stats, ensure_ascii=False), encoding="utf-8")
+    badge = {"schemaVersion": 1, "label": "citations", "message": str(totals["citedby"])}
+    (directory / "gs_data_shieldsio.json").write_text(json.dumps(badge, ensure_ascii=False), encoding="utf-8")
 
 
 # --------------------------------------------------------------------------- #
@@ -296,6 +390,9 @@ def main() -> int:
     ap.add_argument("--no-sync", action="store_true", help="don't mirror publications.papers from the first file")
     ap.add_argument("--no-fetch", action="store_true", help="skip Scholar; only sync and check drift")
     ap.add_argument("--match-ratio", type=float, default=0.85, help="fuzzy title match threshold")
+    ap.add_argument("--source", choices=["auto", "serpapi", "scrape"], default="auto",
+                    help="serpapi (needs SERPAPI_KEY), scrape, or auto (default)")
+    ap.add_argument("--badge-dir", type=Path, help="also write the total-citations badge JSON here")
     args = ap.parse_args()
     paths: list[Path] = args.data or DEFAULT_DATA
 
@@ -305,19 +402,27 @@ def main() -> int:
             return 1
 
     scholar: list[tuple[int, str, str]] = []
+    totals = None
     if not args.no_fetch:
+        key = os.environ.get("SERPAPI_KEY", "").strip()
+        source = args.source if args.source != "auto" else ("serpapi" if key else "scrape")
+        if source == "serpapi" and not key:
+            print("--source serpapi needs the SERPAPI_KEY environment variable.", file=sys.stderr)
+            return 2
+        print(f"source: {source}")
         try:
-            page = fetch(args.user)
-        except (OSError, ValueError) as e:  # URLError/HTTPError/timeout are OSErrors
-            print(f"Could not read the Scholar profile: {e}", file=sys.stderr)
+            scholar, totals = serpapi(args.user, key) if source == "serpapi" else scrape(args.user)
+        except FetchError as e:
+            print(e, file=sys.stderr)
             return 2
-        if "captcha" in page.lower() or "unusual traffic" in page.lower():
-            print("Scholar served a CAPTCHA. Try again later.", file=sys.stderr)
-            return 2
-        scholar = parse(page)
         if not scholar:
             print("No publications parsed. Profile private or markup changed.", file=sys.stderr)
             return 1
+        if totals:
+            print(f"profile: citations={totals['citedby']} h-index={totals['hindex']} i10-index={totals['i10index']}")
+    if args.badge_dir and not args.no_fetch and not totals:
+        print("Profile loaded but the citation totals are missing; badge not written.", file=sys.stderr)
+        return 1
 
     originals = [path.read_text(encoding="utf-8") for path in paths]
     files = [text.split("\n") for text in originals]
@@ -345,6 +450,13 @@ def main() -> int:
             wrote.append(path)
             if not args.dry_run:
                 path.write_text(new_text, encoding="utf-8")
+
+    if args.badge_dir and totals:
+        if args.dry_run:
+            print(f"\nwould write badge data to {args.badge_dir}")
+        else:
+            write_badge(args.badge_dir, totals)
+            print(f"\nbadge data written to {args.badge_dir}")
 
     print()
     verb = "would update" if args.dry_run else "updated"
