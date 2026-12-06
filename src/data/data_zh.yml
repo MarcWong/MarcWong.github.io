@@ -148,7 +148,7 @@ publications:
             year = {2023},
             doi = {10.1109/TVCG.2023.3242293}
           }
-        citations: 48
+        citations: 49
 
       # - title: "ChartOptimiser: Task-driven Optimisation of Chart Designs"
       #   link: "https://arxiv.org/abs/2504.10180"
