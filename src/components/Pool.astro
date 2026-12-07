@@ -215,7 +215,7 @@ const formatDate = (date: Date) =>
           <tr>
             <td>{formatDate(m.date)}</td>
             <td>{m.opponent}</td>
-            <td>{m.team}</td>
+            <td>{m.team || '–'}</td>
             <td>{m.discipline}</td>
             <td><span class={`badge ${m.league === 'Bezirksliga' ? 'badge-league-bezirk' : 'badge-league-kreis'}`}>{m.league}</span></td>
             <td class="score-cell">{m.score}</td>

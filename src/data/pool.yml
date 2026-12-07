@@ -29,6 +29,20 @@ player:
 # league is the division tier (Kreisliga / Bezirksliga); team is the
 # opposing club's team name for that fixture.
 matches:
+  - date: 2026-12-06
+    opponent: Kevin Hähnel
+    discipline: 9-Ball
+    score: "6:2"
+    result: W
+    league: Kreisliga
+    team: BV Backnang/Welzheim 1
+  - date: 2026-12-06
+    opponent: Paul Halton
+    discipline: 8-Ball
+    score: "3:5"
+    result: L
+    league: Kreisliga
+    team: BV Backnang/Welzheim 1
   - date: 2026-09-20
     opponent: Tobias Linnow
     discipline: "8-Ball"
