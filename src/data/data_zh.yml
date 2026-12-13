@@ -129,7 +129,7 @@ publications:
             pages = {1--14},
             doi = {10.1145/3613904.3642942}
           }
-        citations: 34
+        citations: 35
 
       - title: "Scanpath Prediction on Information Visualisations"
         link: "https://collaborative-ai.org/publications/wang23_tvcg/"
