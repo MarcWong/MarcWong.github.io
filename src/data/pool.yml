@@ -29,6 +29,20 @@ player:
 # league is the division tier (Kreisliga / Bezirksliga); team is the
 # opposing club's team name for that fixture.
 matches:
+  - date: 2026-12-13
+    opponent: Andreas Höhn
+    discipline: 8-Ball
+    score: "5:0"
+    result: W
+    league: Kreisliga
+    team: BC Feuersee 1
+  - date: 2026-12-13
+    opponent: Nils Dannhauer
+    discipline: "14/1"
+    score: "60:42"
+    result: W
+    league: Kreisliga
+    team: BC Feuersee 1
   - date: 2026-12-06
     opponent: Kevin Hähnel
     discipline: 9-Ball
