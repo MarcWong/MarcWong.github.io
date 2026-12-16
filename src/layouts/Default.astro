@@ -1,4 +1,5 @@
 ---
+import '@fontsource-variable/hanken-grotesk';
 import '../styles/main.scss';
 import Sidebar from '../components/Sidebar.astro';
 import { site, dataFor, type Lang } from '../lib/site';
@@ -46,14 +47,6 @@ const toggleLabel = lang === 'zh' ? 'EN' : '中文';
     </div>
   </div>
 
-  {!print && (
-    <footer class="footer">
-      <div class="text-center">
-        <!--/* This template is released under the Creative Commons Attribution 3.0 License. Please keep the attribution link below when using for your own project. Thank you for your support. :) If you'd like to use the template without the attribution, you can check out other license options via our website: themes.3rdwavemedia.com */-->
-        <small class="copyright" set:html={d.footer}></small>
-      </div>
-    </footer>
-  )}
 
   <script is:inline src="/assets/js/main.js"></script>
   {site.analytics && (

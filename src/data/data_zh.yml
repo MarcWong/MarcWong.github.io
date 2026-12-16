@@ -219,9 +219,6 @@ skills:
       - role: 研讨会组织者
         venues: '<a href="https://adapt-workshop.github.io/2026/" target="_blank" rel="noopener">ADAPT@MUM 26’</a>, <a href="https://www.etvis-workshop.org/etvis-2025.html" target="_blank" rel="noopener">ETVIS@ETRA 25’</a>, <a href="https://www.petmei.org/2023/index.html" target="_blank" rel="noopener">PETMEI@ETRA 23’</a>'
 
-footer: >
-    由 <a href="http://themes.3rdwavemedia.com" target="_blank" rel="nofollow">Xiaoying Riley</a> 设计 <i class="fas fa-heart"></i>
-
 memories:
     title: 点滴回忆
     intro: |

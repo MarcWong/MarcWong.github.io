@@ -1,10 +1,21 @@
 /* Turquoise variables */
 $theme-color: #4CAC9D;
-$text-color: #3F4650;
-$text-color-secondary: #545E6C;
-$text-grey: #97AAC3;
-$divider: #e8e8e8;
+$accent: #2b7468;          // links, headings, active controls (5.6:1 on white)
+$sidebar-bg: #17423d;      // deep ink teal; white text passes AA comfortably
+$sidebar-muted: rgba(255, 255, 255, 0.72);
+$text-color: #1f2a2e;
+$text-color-secondary: #3f4a52;
+$text-grey: #5f6c77;       // muted text, 5.3:1 on white
+$divider: #e3e8e7;
 $lighter-grey: #ccc;
 $darker-grey: #666;
-$smoky-white: #f5f5f5;
+$smoky-white: #f3f6f5;
+$page-bg: #e7eceb;         // cool stone around the sheet
 $heart: #fb866a;
+
+$font-sans: "Hanken Grotesk Variable", "Hanken Grotesk", system-ui, -apple-system, "Segoe UI",
+  "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+$text-heading: 22px;     // 22px section headings
+$text-body: 15px;          // 15px body, titles (by weight)
+$text-sm: 13px;             // 13px meta, authors, controls
+$ease-out: cubic-bezier(0.22, 1, 0.36, 1);

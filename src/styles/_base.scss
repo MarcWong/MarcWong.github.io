@@ -1,9 +1,11 @@
 /* ======= Base ======= */
 body {
-  font-family: "Roboto", sans-serif;
+  font-family: $font-sans;
   color: $text-color-secondary;
-  background: $smoky-white;
-  font-size: 14px;
+  background: $page-bg;
+  font-size: $text-body;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
   padding: 30px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -16,13 +18,15 @@ h4,
 h5,
 h6 {
   font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 a {
-  color: darken($theme-color, 15%);
+  color: $accent;
+  text-underline-offset: 0.18em;
   &:hover {
     text-decoration: underline;
-    color: darken($theme-color, 30%);
+    color: darken($accent, 12%);
   }
   &:focus {
     text-decoration: none;
@@ -30,7 +34,12 @@ a {
 }
 
 p {
-  line-height: 1.5;
+  line-height: 1.6;
+}
+
+:focus-visible {
+  outline: 2px solid $accent;
+  outline-offset: 2px;
 }
 
 .lang-toggle {
@@ -46,18 +55,17 @@ p {
   color: $text-color;
   border: 1px solid rgba(0, 0, 0, 0.08);
   border-radius: 999px;
-  font-size: 12px;
+  font-size: $text-sm;
   font-weight: 600;
-  letter-spacing: 0.02em;
   text-decoration: none;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
-  transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  transition: background-color 180ms $ease-out, box-shadow 180ms $ease-out, transform 180ms $ease-out;
 
   .fas {
-    font-size: 13px;
-    color: $theme-color;
+    font-size: $text-sm;
+    color: $accent;
   }
 
   &:hover,
@@ -79,44 +87,52 @@ p {
     top: 12px;
     right: 12px;
     padding: 6px 11px;
-    font-size: 11px;
   }
 }
 
 .wrapper {
   display: grid;
   grid-template-columns: repeat(10, 1fr);
-  background: $theme-color;
-  max-width: 1000px;
+  background: $sidebar-bg;
+  max-width: 1080px;
   margin: 0 auto;
   position: relative;
-  @include box-shadow(0px 2px 4px rgba(0, 0, 0, 0.1));
+  border-radius: 10px;
+  overflow: clip;
+  box-shadow: 0 1px 2px rgba(16, 42, 38, 0.06), 0 12px 32px -12px rgba(16, 42, 38, 0.18);
 }
 
 .sidebar-wrapper {
   grid-column: span 3;
   order: $sidebar-order;
-  background: $theme-color;
+  background: $sidebar-bg;
   color: #fff;
+  font-size: $text-sm;
   a {
     color: #fff;
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 255, 255, 0.3);
+    &:hover {
+      text-decoration-color: #fff;
+    }
   }
   .profile-container {
-    padding: 30px;
-    //background: darken($theme-color, 10%);
-    background: rgba(0, 0, 0, 0.2);
+    padding: 40px 30px 32px;
     text-align: center;
     color: #fff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   }
   .name {
-    font-size: 32px;
-    font-weight: 900;
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
     margin-top: 0;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
   .tagline {
-    color: rgba(256, 256, 256, 0.6);
-    font-size: 16px;
+    color: $sidebar-muted;
+    font-size: $text-body;
     font-weight: 400;
     margin-top: 0;
     margin-bottom: 0;
@@ -127,45 +143,60 @@ p {
 
   .avatar {
     //used for profile image
-    max-width: 100px;
-    margin-bottom: 15px;
-    border: 0px solid #fff;
+    width: 112px;
+    height: 112px;
+    object-fit: cover;
+    margin-bottom: 18px;
     border-radius: 100%;
-    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.12);
   }
   .contact-list {
     .fas,
     .fab,
     .far {
-      margin-right: 5px;
-      font-size: 18px;
+      width: 18px;
+      margin-right: 8px;
+      font-size: $text-body;
+      text-align: center;
       vertical-align: middle;
+      color: $sidebar-muted;
+    }
+    a {
+      text-decoration: none;
+      &:hover {
+        text-decoration: underline;
+      }
     }
     li {
-      margin-bottom: 15px;
+      margin-bottom: 12px;
+      overflow-wrap: anywhere;
       &:last-child {
         margin-bottom: 0;
       }
     }
   }
   .container-block {
-    padding: 30px;
+    padding: 28px 30px;
+    & + .container-block {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
   }
   .container-block-title {
-    text-transform: uppercase;
-    font-size: 16px;
+    font-size: $text-body;
     font-weight: 700;
+    color: #fff;
     margin-top: 0;
     margin-bottom: 15px;
   }
   .degree {
-    font-size: 14px;
+    font-size: $text-sm;
+    line-height: 1.4;
     margin-top: 0;
     margin-bottom: 5px;
   }
   .degree-honor {
     color: #ffd76a;
-    font-size: 12px;
+    font-size: $text-sm;
     margin-left: 4px;
     cursor: default;
   }
@@ -177,20 +208,21 @@ p {
       }
     }
     .meta {
-      color: rgba(256, 256, 256, 0.6);
+      color: $sidebar-muted;
+      font-size: $text-sm;
       font-weight: 500;
       margin-bottom: 0px;
       margin-top: 0;
     }
     .time {
-      color: rgba(256, 256, 256, 0.6);
+      color: $sidebar-muted;
       font-weight: 500;
       margin-bottom: 0px;
     }
   }
   .languages-container {
     .lang-desc {
-      color: rgba(256, 256, 256, 0.6);
+      color: $sidebar-muted;
     }
   }
 
@@ -232,20 +264,19 @@ p {
       }
     }
     .sidebar-skill-name {
-      font-size: 13px;
       color: #fff;
       margin-bottom: 4px;
       line-height: 1.3;
     }
     .sidebar-skill-bar {
-      height: 6px;
-      background: rgba(0, 0, 0, 0.25);
+      height: 4px;
+      background: rgba(255, 255, 255, 0.14);
       border-radius: 3px;
       overflow: hidden;
     }
     .sidebar-skill-bar-inner {
-      height: 6px;
-      background: rgba(255, 255, 255, 0.85);
+      height: 4px;
+      background: lighten($theme-color, 10%);
       border-radius: 3px;
     }
   }
@@ -258,14 +289,13 @@ p {
       }
     }
     .sidebar-service-role {
-      font-size: 13px;
       color: #fff;
+      font-weight: 600;
       line-height: 1.3;
       margin-bottom: 2px;
     }
     .sidebar-service-venues {
-      font-size: 12px;
-      color: rgba(255, 255, 255, 0.7);
+      color: $sidebar-muted;
       line-height: 1.4;
     }
     .sidebar-service-venues a {
@@ -283,18 +313,25 @@ p {
   grid-column: span 7;
   order: $resume-order;
   background: #fff;
-  padding: 60px;
+  padding: 56px 60px;
+  min-width: 0;
   .section-title {
-    text-transform: uppercase;
-    font-size: 20px;
-    font-weight: 500;
-    color: darken($theme-color, 15%);
-    position: relative;
+    font-size: $text-heading;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    color: $text-color;
     margin-top: 0;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid $text-color;
   }
   .section {
-    margin-bottom: 5vh;
+    margin-bottom: 48px;
+  }
+  .summary p,
+  .details {
+    max-width: 65ch;
   }
   .news-img {
     width: 100%;
@@ -320,10 +357,10 @@ p {
   .degree,
   .cert-title{
     color: $text-color;
-    font-size: 16px;
+    font-size: $text-body;
     margin-top: 0;
     margin-bottom: 0;
-    font-weight: 500;
+    font-weight: 700;
     flex: 75%;
   }
   .time,
@@ -332,21 +369,23 @@ p {
     right: 0;
     top: 0;
     color: $text-grey;
+    font-size: $text-sm;
     flex: 25%;
   }
   .company,
   .university,
   .cert-org {
-    margin-bottom: 10px;
+    margin-bottom: 8px;
     color: $text-grey;
+    font-size: $text-sm;
   }
 
   .project-title {
-    font-size: 16px;
+    font-size: $text-body;
     font-weight: 400;
     margin-top: 0;
     margin-bottom: 5px;
-    color: darken($theme-color, 15%);
+    color: $accent;
   }
   .projects-section {
     .intro {
@@ -363,16 +402,12 @@ p {
   .publication-item {
     display: flex;
     align-items: flex-start;
-    gap: 22px;
-    padding: 18px;
-    margin-bottom: 14px;
-    background: #fff;
-    border: 1px solid $divider;
-    border-radius: 8px;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    &:hover {
-      border-color: lighten($theme-color, 25%);
-      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+    gap: 24px;
+    padding: 22px 0;
+    border-top: 1px solid $divider;
+    &:first-child {
+      border-top: 0;
+      padding-top: 8px;
     }
   }
   .publication-aside {
@@ -384,14 +419,10 @@ p {
     gap: 8px;
   }
   .publication-venue {
-    display: inline-block;
-    background: darken($theme-color, 15%);
-    color: #fff;
-    padding: 4px 10px;
-    border-radius: 3px;
-    font-weight: 700;
-    font-size: 12px;
-    letter-spacing: 0.3px;
+    display: block;
+    color: $accent;
+    font-weight: 750;
+    font-size: $text-sm;
     line-height: 1.3;
     white-space: nowrap;
   }
@@ -399,13 +430,13 @@ p {
     display: block;
     width: 100%;
     aspect-ratio: 16 / 10;
-    padding: 4px;
-    background: #fff;
-    border: 1px solid $divider;
-    border-radius: 4px;
+    padding: 6px;
+    background: $smoky-white;
+    border: 0;
+    border-radius: 6px;
     overflow: hidden;
     cursor: zoom-in;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    transition: box-shadow 180ms $ease-out, transform 180ms $ease-out;
     img {
       display: block;
       width: 100%;
@@ -414,8 +445,8 @@ p {
     }
     &:hover,
     &:focus-visible {
-      border-color: $theme-color;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+      box-shadow: 0 0 0 2px $accent;
+      transform: translateY(-1px);
       outline: none;
     }
   }
@@ -424,23 +455,24 @@ p {
     min-width: 0;
   }
   .publication-title {
-    font-size: 16px;
+    font-size: $text-body;
     font-weight: 700;
     color: $text-color;
     margin: 0 0 6px 0;
-    line-height: 1.35;
+    line-height: 1.4;
     a {
       color: $text-color;
       text-decoration: none;
-      transition: color 0.2s ease;
+      transition: color 140ms $ease-out;
       &:hover {
-        color: darken($theme-color, 15%);
+        color: $accent;
+        text-decoration: underline;
       }
     }
   }
   .publication-authors {
     color: $text-color-secondary;
-    font-size: 13.5px;
+    font-size: $text-sm;
     margin-bottom: 10px;
     line-height: 1.5;
     b {
@@ -457,32 +489,30 @@ p {
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    background: $smoky-white;
+    background: #fff;
     color: $text-color-secondary;
-    border: 1px solid $divider;
-    border-radius: 5px;
+    border: 1px solid #d5dcdb;
+    border-radius: 6px;
     padding: 3px 11px;
-    font-size: 12.5px;
-    font-weight: 500;
+    font-size: $text-sm;
+    font-weight: 600;
     line-height: 1.5;
     cursor: pointer;
     text-decoration: none;
-    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    transition: background-color 140ms $ease-out, border-color 140ms $ease-out, color 140ms $ease-out;
     .fas {
-      font-size: 9px;
-      transition: transform 0.2s ease;
+      font-size: 10px;
+      transition: transform 200ms $ease-out;
     }
     &:hover,
     &:focus-visible {
-      background: #fff;
-      border-color: darken($theme-color, 15%);
-      color: darken($theme-color, 15%);
+      border-color: $accent;
+      color: $accent;
       text-decoration: none;
-      outline: none;
     }
     &[aria-expanded="true"] {
-      background: darken($theme-color, 15%);
-      border-color: darken($theme-color, 15%);
+      background: $accent;
+      border-color: $accent;
       color: #fff;
       .fas {
         transform: rotate(180deg);
@@ -530,11 +560,11 @@ p {
     gap: 6px;
   }
   .publication-bib-status {
-    font-size: 12px;
+    font-size: $text-sm;
     font-weight: 600;
     color: #1a7f37;
     opacity: 0;
-    transition: opacity 0.15s ease;
+    transition: opacity 140ms $ease-out;
     &:not(:empty) {
       opacity: 1;
     }
@@ -552,15 +582,14 @@ p {
     border: 1px solid #d0d7de;
     border-radius: 5px;
     padding: 2px 9px;
-    font-size: 12px;
+    font-size: $text-sm;
     color: $text-grey;
     cursor: pointer;
-    transition: color 0.15s ease, border-color 0.15s ease;
+    transition: color 140ms $ease-out, border-color 140ms $ease-out;
     &:hover,
     &:focus-visible {
-      color: darken($theme-color, 15%);
-      border-color: darken($theme-color, 15%);
-      outline: none;
+      color: $accent;
+      border-color: $accent;
     }
     .fa-check {
       display: none;
@@ -581,8 +610,8 @@ p {
     align-items: center;
     gap: 4px;
     margin-left: 4px;
-    color: darken($theme-color, 15%);
-    font-size: 12px;
+    color: $accent;
+    font-size: $text-sm;
     font-weight: 600;
     text-decoration: none;
     line-height: 1.5;
@@ -590,7 +619,7 @@ p {
       font-size: 10px;
     }
     &:hover {
-      color: darken($theme-color, 25%);
+      color: darken($accent, 12%);
       text-decoration: underline;
     }
   }
@@ -600,7 +629,7 @@ p {
     }
   }
   .scholar-badge {
-    margin: -18px 0 20px 0;
+    margin: -6px 0 12px 0;
     img {
       height: 20px;
       vertical-align: middle;
@@ -634,17 +663,28 @@ p {
   .memories-link {
     display: inline-block;
     margin-top: 8px;
-    padding: 8px 16px;
-    border: 1px solid darken($theme-color, 15%);
-    border-radius: 4px;
-    color: darken($theme-color, 15%);
+    padding: 9px 18px;
+    border: 0;
+    border-radius: 6px;
+    background: $accent;
+    color: #fff;
     text-decoration: none;
-    font-weight: 500;
-    transition: background 0.2s ease, color 0.2s ease;
+    font-weight: 600;
+    transition: background-color 160ms $ease-out;
     &:hover {
-      background: darken($theme-color, 15%);
+      background: darken($accent, 8%);
       color: #fff;
       text-decoration: none;
+    }
+  }
+  .memories-page-back .memories-link {
+    margin-top: 0;
+    padding: 0;
+    background: none;
+    color: $accent;
+    &:hover {
+      background: none;
+      text-decoration: underline;
     }
   }
   .memories-gallery {
@@ -653,16 +693,11 @@ p {
     gap: 16px;
   }
   .memory-card {
-    background: #fafafa;
-    border: 1px solid #e0e0e0;
-    border-radius: 6px;
+    background: $smoky-white;
+    border-radius: 8px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    transition: box-shadow 0.2s ease;
-    &:hover {
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-    }
   }
   .memory-trigger {
     display: block;
@@ -671,9 +706,16 @@ p {
     border: 0;
     background: none;
     cursor: zoom-in;
+    overflow: hidden;
     &:focus-visible {
-      outline: 2px solid $theme-color;
+      outline: 2px solid $accent;
       outline-offset: -2px;
+    }
+    img {
+      transition: transform 240ms $ease-out;
+    }
+    &:hover img {
+      transform: scale(1.03);
     }
   }
   .memory-card img {
@@ -683,8 +725,8 @@ p {
     display: block;
   }
   .memory-card .memory-desp {
-    padding: 8px 10px;
-    font-size: 13px;
+    padding: 10px 12px;
+    font-size: $text-sm;
     color: $text-grey;
     line-height: 1.4;
   }
@@ -710,7 +752,7 @@ p {
   }
   .pool-meta {
     margin-top: 10px;
-    font-size: 13px;
+    font-size: $text-sm;
     color: $text-color-secondary;
     span {
       margin-right: 18px;
@@ -720,7 +762,7 @@ p {
   .pool-source-link {
     display: inline-block;
     margin-top: 8px;
-    font-size: 12px;
+    font-size: $text-sm;
     color: $text-grey;
   }
 
@@ -731,23 +773,20 @@ p {
     margin-bottom: 32px;
   }
   .stat-tile {
-    background: #fafafa;
-    border: 1px solid #e0e0e0;
-    border-radius: 6px;
+    background: $smoky-white;
+    border-radius: 8px;
     padding: 14px 16px;
     text-align: center;
   }
   .stat-tile-value {
-    font-size: 28px;
-    font-weight: 700;
-    color: darken($theme-color, 15%);
+    font-size: $text-heading;
+    font-weight: 750;
+    color: $accent;
     line-height: 1.2;
   }
   .stat-tile-label {
-    font-size: 12px;
+    font-size: $text-sm;
     color: $text-grey;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
     margin-top: 4px;
   }
 
@@ -759,9 +798,8 @@ p {
   }
   .pool-chart-card {
     flex: 1 1 280px;
-    background: #fafafa;
-    border: 1px solid #e0e0e0;
-    border-radius: 6px;
+    background: $smoky-white;
+    border-radius: 8px;
     padding: 20px;
     text-align: center;
   }
@@ -772,18 +810,18 @@ p {
   }
   .pool-chart-caption {
     margin: 10px 0 0;
-    font-size: 12px;
+    font-size: $text-sm;
     color: $text-grey;
     line-height: 1.4;
   }
   .pool-chart-title {
-    font-size: 14px;
-    font-weight: 600;
+    font-size: $text-body;
+    font-weight: 700;
     color: $text-color;
     margin: 0 0 12px 0;
     .text-muted {
       font-weight: 400;
-      font-size: 12px;
+      font-size: $text-sm;
       color: $text-grey;
     }
   }
@@ -802,7 +840,7 @@ p {
     display: flex;
     align-items: center;
     gap: 6px;
-    font-size: 13px;
+    font-size: $text-sm;
     color: $text-color-secondary;
   }
   .pool-legend-swatch {
@@ -819,12 +857,10 @@ p {
   .pool-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 13px;
+    font-size: $text-sm;
     th {
       text-align: left;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
+      font-weight: 700;
       color: $text-grey;
       padding: 8px 10px;
       border-bottom: 2px solid $divider;
@@ -856,7 +892,6 @@ p {
     .text-muted {
       color: $text-grey;
       font-weight: 400;
-      font-size: 12px;
     }
   }
 
@@ -865,7 +900,7 @@ p {
     min-width: 18px;
     padding: 2px 7px;
     border-radius: 10px;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
     text-align: center;
     color: #fff;
@@ -880,7 +915,7 @@ p {
     background: $text-grey;
   }
   .badge-league-bezirk {
-    background: darken($theme-color, 15%);
+    background: $accent;
   }
 
   @media (max-width: 600px) {
@@ -928,7 +963,7 @@ p {
   right: 0;
   text-align: center;
   color: #fff;
-  font-size: 14px;
+  font-size: $text-body;
   padding: 0 70px;
 }
 .lightbox-close {
@@ -955,8 +990,8 @@ p {
   line-height: 1;
   cursor: pointer;
   padding: 10px 16px;
-  border-radius: 4px;
-  transition: background 0.2s ease;
+  border-radius: 6px;
+  transition: background-color 160ms $ease-out;
 
   &:hover {
     background: rgba(255, 255, 255, 0.28);
@@ -977,7 +1012,7 @@ p {
   }
   .lightbox-caption {
     padding: 0 50px;
-    font-size: 12px;
+    font-size: $text-sm;
   }
 }
 
@@ -1002,11 +1037,11 @@ p {
 }
 
 .footer {
-  padding-top: 30px;
+  padding: 28px 0 8px;
   .copyright {
     line-height: 1.6;
-    color: $text-color-secondary;
-    font-size: 13px;
+    color: $text-grey;
+    font-size: $text-sm;
   }
 
   .fa-heart {
@@ -1014,3 +1049,12 @@ p {
   }
 }
 
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

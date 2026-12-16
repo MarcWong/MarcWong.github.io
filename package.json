@@ -18,5 +18,8 @@
   },
   "allowScripts": {
     "@parcel/watcher": false
+  },
+  "dependencies": {
+    "@fontsource-variable/hanken-grotesk": "^5.3.1"
   }
 }

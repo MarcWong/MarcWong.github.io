@@ -14,7 +14,7 @@ on the Orbit résumé design by Xiaoying Riley at
 | `src/data/pool.yml` | Billiard matches; `/pool/` is computed from it |
 | `src/pages/` | One `.astro` file per URL |
 | `src/components/` | Page sections (sidebar, publications, memories, pool, …) |
-| `src/styles/` | Orbit SCSS; the skin is chosen in `src/styles/main.scss` |
+| `src/styles/` | Orbit-based SCSS; colour and type tokens in `src/styles/skins/_turquoise.scss` |
 | `public/` | Served as-is: images, CV PDF, Bootstrap/Font Awesome, `assets/js/main.js` |
 
 Most edits only touch the YAML files.
@@ -104,8 +104,17 @@ Other flags: `--source serpapi|scrape|auto`, `--badge-dir DIR` (write the badge
 JSON), `--no-sync`, `--no-fetch`, `--data PATH`, `--match-ratio R`. See
 `python3 scripts/fetch_scholar_citations.py --help`.
 
-## Skins
+## Design tokens
 
-Six colour schemes ship in `src/styles/skins/`: blue, turquoise (current),
-green, berry, orange and ceramic. Change the `@import "skins/…"` line in
-`src/styles/main.scss` to switch.
+Colours, the font stack (self-hosted Hanken Grotesk via
+`@fontsource-variable/hanken-grotesk`) and the three body font sizes are set in
+`src/styles/skins/_turquoise.scss`. Use px rather than rem there: Bootstrap 3
+sets the root font size to 10px.
+
+## Acknowledgements
+
+The layout is based on the
+[Orbit résumé template](http://themes.3rdwavemedia.com/) by Xiaoying Riley,
+released under the
+[Creative Commons Attribution 3.0 License](https://creativecommons.org/licenses/by/3.0/).
+Thank you!
