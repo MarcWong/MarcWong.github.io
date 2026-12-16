@@ -16,8 +16,10 @@ const memories = d.memories;
     <div class="memories-gallery">
       {memories.images.map((image: any) => (
         <figure class="memory-card">
-          <img src={image.name} alt={image.desp} loading="lazy" tabindex="0" role="button"
-               aria-label={lang === 'zh' ? `查看大图：${image.desp}` : `View full-size photo: ${image.desp}`} />
+          <button type="button" class="memory-trigger"
+                  aria-label={lang === 'zh' ? `查看大图：${image.desp}` : `View full-size photo: ${image.desp}`}>
+            <img src={image.name} alt={image.desp} loading="lazy" />
+          </button>
           <figcaption class="memory-desp">{image.desp}</figcaption>
         </figure>
       ))}

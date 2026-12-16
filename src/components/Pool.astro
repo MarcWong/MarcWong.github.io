@@ -22,7 +22,7 @@ const disciplines = ['8-Ball', '9-Ball', '10-Ball', '14/1'].map((name) => {
 const [d8, d9, d10, d141] = disciplines;
 
 // Win-loss differential trend: cumulative (W=+1, L=-1) across matches, oldest to newest.
-const chronological = [...matches].reverse();
+const chronological = matches.toReversed();
 let running = 0;
 const diffs = chronological.map((m: any) => (running += m.result === 'W' ? 1 : -1));
 const finalDiff = running;

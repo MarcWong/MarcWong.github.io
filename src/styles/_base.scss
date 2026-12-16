@@ -521,11 +521,31 @@ p {
     .bib-field { color: #0a6e8a; }
     .bib-value { color: #b3261e; }
   }
-  .publication-bib-copy {
+  .publication-bib-tools {
     position: absolute;
     top: 8px;
     right: 8px;
     display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .publication-bib-status {
+    font-size: 12px;
+    font-weight: 600;
+    color: #1a7f37;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+    &:not(:empty) {
+      opacity: 1;
+    }
+  }
+  .publication-bib-tools:has([data-failed]) .publication-bib-status {
+    color: #b3261e;
+  }
+  .publication-bib-copy {
+    display: inline-flex;
+    min-inline-size: 24px;
+    min-block-size: 24px;
     align-items: center;
     gap: 5px;
     background: #fff;
@@ -542,9 +562,18 @@ p {
       border-color: darken($theme-color, 15%);
       outline: none;
     }
-    &.is-done {
+    .fa-check {
+      display: none;
+    }
+    &[data-copied] {
       color: #1a7f37;
       border-color: #1a7f37;
+      .fa-copy { display: none; }
+      .fa-check { display: inline-block; }
+    }
+    &[data-failed] {
+      color: #b3261e;
+      border-color: #b3261e;
     }
   }
   .publication-citations {
@@ -635,12 +664,23 @@ p {
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
     }
   }
+  .memory-trigger {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+    &:focus-visible {
+      outline: 2px solid $theme-color;
+      outline-offset: -2px;
+    }
+  }
   .memory-card img {
     width: 100%;
     height: 160px;
     object-fit: cover;
     display: block;
-    cursor: pointer;
   }
   .memory-card .memory-desp {
     padding: 8px 10px;
@@ -855,20 +895,25 @@ p {
 }
 
 .lightbox {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.92);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
+  /* A modal <dialog> sized to the picture; the dark page cover is its ::backdrop. */
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
 
-  &.is-open {
-    display: flex;
+  &:modal {
+    overscroll-behavior: contain;
   }
+  &::backdrop {
+    background: rgba(0, 0, 0, 0.92);
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+}
+.lightbox-figure {
+  margin: 0;
 }
 .lightbox-image {
   max-width: 88vw;
@@ -877,7 +922,7 @@ p {
   box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
 }
 .lightbox-caption {
-  position: absolute;
+  position: fixed;
   bottom: 24px;
   left: 0;
   right: 0;
@@ -887,7 +932,7 @@ p {
   padding: 0 70px;
 }
 .lightbox-close {
-  position: absolute;
+  position: fixed;
   top: 16px;
   right: 20px;
   background: transparent;
@@ -900,7 +945,7 @@ p {
 }
 .lightbox-prev,
 .lightbox-next {
-  position: absolute;
+  position: fixed;
   top: 50%;
   transform: translateY(-50%);
   background: rgba(255, 255, 255, 0.12);
