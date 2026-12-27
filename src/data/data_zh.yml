@@ -129,7 +129,7 @@ publications:
             pages = {1--14},
             doi = {10.1145/3613904.3642942}
           }
-        citations: 36
+        citations: 37
 
       - title: "Scanpath Prediction on Information Visualisations"
         link: "https://collaborative-ai.org/publications/wang23_tvcg/"
@@ -148,7 +148,7 @@ publications:
             year = {2023},
             doi = {10.1109/TVCG.2023.3242293}
           }
-        citations: 50
+        citations: 51
 
       # - title: "ChartOptimiser: Task-driven Optimisation of Chart Designs"
       #   link: "https://arxiv.org/abs/2504.10180"
