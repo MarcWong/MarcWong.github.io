@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Attentive AI Lab (preview)</title>
-<meta name="claude:search" content="Draft homepage for a proposed research lab, Attentive AI Lab, on egocentric vision, human behaviour, visual attention and human-AI collaboration. Opens on an illustrated first-person kitchen scene that responds to the pointer, then walks through three research areas, each with something to try (a sharp-at-gaze image, a guess-the-gaze photo game, an adaptive code editor) and its papers, plus news. Separate pages list all publications, the members and how to apply. English or Chinese.">
+<meta name="claude:search" content="Draft homepage for a proposed research lab, Attentive AI Lab, on egocentric vision, human behaviour, visual attention, human-AI collaboration and human-robot interaction. Opens on an illustrated first-person kitchen scene where a robot hand follows the pointer, then walks through three research areas, each with something to try (a sharp-at-gaze image, a guess-the-gaze photo game, an adaptive code editor) and its papers, plus news. Separate pages list all publications, the members and how to apply. English or Chinese.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
 <link rel="stylesheet" href="site.css">
@@ -23,75 +23,86 @@
     <button id="lang" type="button">中文</button>
   </nav>
   <div class="say band">
-    <h1><span data-l="en">See what people see.</span><span data-l="zh">看见人之所见</span></h1>
+    <h1><span data-l="en">From attention to intention</span><span data-l="zh">从注意力到意图</span></h1>
     <div>
-      <b><span data-l="en">Enhanced Human-Computer Interaction with AI</span><span data-l="zh">用 AI 增强人机交互</span></b>
-      <p><span data-l="en">We study vision and behaviour from an egocentric view, to build AI that understands people.</span><span data-l="zh">我们从第一人称视角研究人的视觉与行为，让 AI 更懂人。</span></p>
+      <b><span data-l="en">Human-centred AI, from interfaces to robots</span><span data-l="zh">以人为中心的 AI，从界面到机器人</span></b>
+      <p><span data-l="en">We study vision and behaviour from an egocentric view, to help AI and robots understand people.</span><span data-l="zh">我们从第一人称视角研究人的视觉与行为，让 AI 和机器人更懂人。</span></p>
     </div>
   </div>
   <div class="scene" id="scene">
-    <svg viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice" role="group" aria-label="First-person view of a kitchen counter">
-      <rect y="215" width="1440" height="305" fill="#ffd45e"/><rect y="215" width="1440" height="12" fill="#fff" opacity=".45"/>
+    <svg viewBox="0 0 1440 590" preserveAspectRatio="xMidYMax slice" role="group" aria-label="First-person view of a kitchen counter">
+      <rect y="215" width="1440" height="375" fill="#dbe5ec"/><rect y="215" width="1440" height="12" fill="#fff" opacity=".45"/>
       <g id="o0" tabindex="0" role="img">
-        <ellipse cx="262" cy="425" rx="150" ry="16" fill="#101c3d" opacity=".16"/>
+        <ellipse cx="262" cy="425" rx="150" ry="16" fill="#0a2133" opacity=".16"/>
         <path d="M150 260 L350 236 L388 408 L176 432Z" fill="#fff"/><path d="M350 236 L388 408 L372 410 L336 238Z" fill="#d9deea"/>
-        <path d="M176 288l92-11" stroke="#ff5a36" stroke-width="13" stroke-linecap="round"/>
+        <path d="M176 288l92-11" stroke="#b92b3b" stroke-width="13" stroke-linecap="round"/>
         <path d="M182 322l138-16M188 350l142-17M194 378l104-12" stroke="#aab3c9" stroke-width="8" stroke-linecap="round"/>
       </g>
       <g id="o1" tabindex="0" role="img">
-        <ellipse cx="545" cy="388" rx="132" ry="18" fill="#101c3d" opacity=".18"/>
-        <path d="M462 210C470 110 600 104 622 206" fill="none" stroke="#101c3d" stroke-width="17" stroke-linecap="round"/>
-        <path d="M628 268C664 262 668 222 704 214L712 234C690 250 690 312 634 326Z" fill="#d8401f"/>
-        <path d="M456 214Q542 178 628 214L652 366Q542 404 432 366Z" fill="#ff5a36"/>
-        <path d="M584 200Q612 206 628 214L652 366Q622 379 586 385Z" fill="#d8401f"/>
-        <path d="M476 232Q466 290 460 344" stroke="#ffb7a2" stroke-width="13" stroke-linecap="round" fill="none"/>
-        <ellipse cx="542" cy="204" rx="58" ry="13" fill="#101c3d"/><circle cx="542" cy="184" r="13" fill="#101c3d"/>
+        <ellipse cx="545" cy="388" rx="132" ry="18" fill="#0a2133" opacity=".18"/>
+        <path d="M462 210C470 110 600 104 622 206" fill="none" stroke="#a9bfce" stroke-width="17" stroke-linecap="round"/>
+        <path d="M628 268C664 262 668 222 704 214L712 234C690 250 690 312 634 326Z" fill="#8f1d2b"/>
+        <path d="M456 214Q542 178 628 214L652 366Q542 404 432 366Z" fill="#c6303f"/>
+        <path d="M584 200Q612 206 628 214L652 366Q622 379 586 385Z" fill="#8f1d2b"/>
+        <path d="M476 232Q466 290 460 344" stroke="#eeb0b6" stroke-width="13" stroke-linecap="round" fill="none"/>
+        <ellipse cx="542" cy="204" rx="58" ry="13" fill="#0a2133"/><circle cx="542" cy="184" r="13" fill="#a9bfce"/>
       </g>
       <g id="o2" tabindex="0" role="img">
-        <ellipse cx="850" cy="412" rx="168" ry="54" fill="#101c3d" opacity=".16"/>
-        <path d="M958 420L1078 500" stroke="#101c3d" stroke-width="34" stroke-linecap="round"/><path d="M984 432L1072 491" stroke="#33447c" stroke-width="8" stroke-linecap="round"/>
-        <path d="M692 356Q700 440 846 442Q992 440 1000 356Z" fill="#0a1229"/>
-        <ellipse cx="846" cy="354" rx="156" ry="66" fill="#33447c"/><ellipse cx="846" cy="359" rx="138" ry="54" fill="#101c3d"/>
+        <ellipse cx="850" cy="412" rx="168" ry="54" fill="#0a2133" opacity=".16"/>
+        <path d="M958 420L1078 500" stroke="#0a2133" stroke-width="34" stroke-linecap="round"/><path d="M984 432L1072 491" stroke="#3a5a72" stroke-width="8" stroke-linecap="round"/>
+        <path d="M692 356Q700 440 846 442Q992 440 1000 356Z" fill="#06141f"/>
+        <ellipse cx="846" cy="354" rx="156" ry="66" fill="#3a5a72"/><ellipse cx="846" cy="359" rx="138" ry="54" fill="#0a2133"/>
         <path d="M768 356C762 322 812 318 838 326C880 312 934 330 926 360C934 390 880 398 852 388C820 404 764 390 768 356Z" fill="#fff"/>
         <ellipse cx="846" cy="354" rx="35" ry="21" fill="#ffb000"/><ellipse cx="836" cy="347" rx="12" ry="5" fill="#ffe39a"/>
       </g>
       <g id="o3" tabindex="0" role="img">
-        <path d="M1092 300L1352 282L1400 424L1112 446Z" fill="#101c3d" opacity=".16"/>
-        <path d="M1086 290L1346 272L1392 408L1106 430Z" fill="#e58a3c"/><path d="M1106 430L1392 408V424L1106 446Z" fill="#b9641f"/>
-        <path d="M1130 366L1252 332Q1276 334 1268 356L1136 378Q1122 376 1130 366Z" fill="#ff5a36"/>
+        <path d="M1092 300L1352 282L1400 424L1112 446Z" fill="#0a2133" opacity=".16"/>
+        <path d="M1086 290L1346 272L1392 408L1106 430Z" fill="#d8b48c"/><path d="M1106 430L1392 408V424L1106 446Z" fill="#a87f55"/>
+        <path d="M1130 366L1252 332Q1276 334 1268 356L1136 378Q1122 376 1130 366Z" fill="#e8762d"/>
         <path d="M1262 340C1286 312 1300 316 1306 324C1296 330 1306 338 1318 344C1300 352 1282 356 1266 352Z" fill="#2f9e57"/>
-        <path d="M1158 358l6 14M1186 350l6 16M1214 343l7 18" stroke="#d8401f" stroke-width="5" stroke-linecap="round"/>
-        <path d="M1150 398L1284 384L1276 402Q1210 412 1150 398Z" fill="#eef1f8"/><path d="M1284 392L1354 384" stroke="#101c3d" stroke-width="17" stroke-linecap="round"/>
+        <path d="M1158 358l6 14M1186 350l6 16M1214 343l7 18" stroke="#b4511a" stroke-width="5" stroke-linecap="round"/>
+        <path d="M1150 398L1284 384L1276 402Q1210 412 1150 398Z" fill="#eef1f8"/><path d="M1284 392L1354 384" stroke="#0a2133" stroke-width="17" stroke-linecap="round"/>
       </g>
-      <g id="frame" fill="none" stroke="#101c3d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <g id="frame" fill="none" stroke="#0a2133" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path stroke="#fff" stroke-width="13" d="M-172-86V-126H-132M132-126H172V-86M172 86V126H132M-132 126H-172V86"/>
         <path d="M-172-86V-126H-132M132-126H172V-86M172 86V126H132M-132 126H-172V86"/>
+      </g>
+      <g id="hand" aria-hidden="true">
+        <path d="M-27 128L-46 700H46L27 128Z" fill="#fff"/><path d="M6 128L10 700H46L27 128Z" fill="#cdd5e6"/>
+        <rect x="-30" y="118" width="60" height="16" fill="#b92b3b"/>
+        <rect x="-38" y="88" width="76" height="34" rx="10" fill="#0a2133"/>
+        <rect x="-58" y="56" width="116" height="38" rx="11" fill="#2f7fb3"/>
+        <path id="f" d="M-54 62L-62 12L-42 -26L-24 -16L-36 14L-30 62Z" fill="#2f7fb3"/><use href="#f" transform="scale(-1 1)"/>
+        <circle cx="0" cy="75" r="7" fill="#fff"/>
       </g>
     </svg>
     <div id="tip" aria-live="polite"></div>
-    <div class="note"><span data-l="en">Concept sketch. Your pointer stands in for gaze.</span><span data-l="zh">概念演示：用鼠标代替视线。</span></div>
+    <div class="note"><span data-l="en">Concept sketch. Your pointer stands in for gaze, and the robot follows it.</span><span data-l="zh">概念演示：用鼠标代替视线，机器人会随之行动。</span></div>
   </div>
 </header>
 
 <main>
 <section class="over band" id="research">
-  <p data-l="en">Where people look, how they move and what they do with their hands belong together. We analyse them from an egocentric view to understand attention and intention in everyday activities.</p>
-  <p data-l="zh">人看向哪里、身体如何移动、双手在做什么，三者密不可分。我们从第一人称视角将它们放在一起分析，理解人在日常活动中的注意力与意图。</p>
+  <p data-l="en">Where people look, how they move and what they do with their hands belong together. We analyse them from an egocentric view to understand attention and intention in everyday activities. An AI needs this to assist a person, and so does a robot that shares a room with one.</p>
+  <p data-l="zh">人看向哪里、身体如何移动、双手在做什么，三者密不可分。我们从第一人称视角将它们放在一起分析，理解人在日常活动中的注意力与意图。AI 助手要帮上忙需要这种理解，与人共处一室的机器人更是如此。</p>
   <ol>
-    <li><h3><a href="#perception"><span data-l="en">Understand perception</span><span data-l="zh">理解感知</span></a></h3>
-      <p data-l="en">How people perceive and process information.</p><p data-l="zh">人如何感知和处理信息。</p></li>
-    <li><h3><a href="#attention"><span data-l="en">Model attention</span><span data-l="zh">建模注意力</span></a></h3>
-      <p data-l="en">Computational models of human visual attention.</p><p data-l="zh">构建人类视觉注意力的计算模型。</p></li>
-    <li><h3><a href="#interfaces"><span data-l="en">Design adaptive interfaces</span><span data-l="zh">设计自适应界面</span></a></h3>
-      <p data-l="en">Human-centred interfaces that help people perform better and work smoothly with AI.</p><p data-l="zh">以人为中心的界面，提升用户表现，让人与 AI 顺畅协作。</p></li>
+    <li><h3><a href="#perception"><span data-l="en">Understand perception and action</span><span data-l="zh">理解感知与行动</span></a></h3>
+      <p data-l="en">How people perceive, process information and act on it.</p><p data-l="zh">人如何感知和处理信息，并据此行动。</p></li>
+    <li><h3><a href="#attention"><span data-l="en">Model attention and intention</span><span data-l="zh">建模注意力与意图</span></a></h3>
+      <p data-l="en">Computational models of where people look and what they will do next.</p><p data-l="zh">用计算模型预测人看向哪里、接下来想做什么。</p></li>
+    <li><h3><a href="#interfaces"><span data-l="en">Design adaptive interfaces and robots</span><span data-l="zh">设计自适应界面与机器人</span></a></h3>
+      <p data-l="en">Human-centred systems, on screen and in the room, that help people perform better and work smoothly with AI.</p><p data-l="zh">以人为中心的系统，从屏幕延伸到真实空间，提升用户表现，让人与 AI 顺畅协作。</p></li>
   </ol>
 </section>
 
 <section class="area see band" id="perception">
   <div class="top">
   <div class="txt">
-    <h2><span data-l="en">Understand perception</span><span data-l="zh">理解感知</span></h2>
+    <h2><span data-l="en">Understand perception and action</span><span data-l="zh">理解感知与行动</span></h2>
     <p data-l="en">Eye tracking shows what people take in and what they miss. We use it to study how people read graphs in stereoscopic 3D, and how the question they have in mind changes where they look on a chart.</p>
+    <p data-l="en">Next, we want to follow gaze, body and hands together while people act in real spaces.</p>
     <p data-l="zh">眼动追踪能揭示人看到了什么、漏掉了什么。我们用它研究人如何在立体三维中读图，以及带着不同问题看图表时，视线会如何变化。</p>
+    <p data-l="zh">下一步，我们希望在真实空间中同时追踪人的视线、身体和双手。</p>
   </div>
   <div>
     <div id="fovea">
@@ -112,16 +123,16 @@
 
 <section class="area model band" id="attention">
   <div class="top">
-    <h2><span data-l="en">Model attention</span><span data-l="zh">建模注意力</span></h2>
+    <h2><span data-l="en">Model attention and intention</span><span data-l="zh">建模注意力与意图</span></h2>
     <div class="txt">
-      <p data-l="en">Our models predict where people look, from charts to everyday scenes. The latest recovers 3D gaze and body pose together from ordinary third-person images, even when the face is hidden. This could make behaviour data easier to collect without wearable eye trackers.</p>
-      <p data-l="zh">我们的模型预测人看向哪里，从图表到日常场景。最新工作从普通的第三人称图像中同时恢复三维视线与身体姿态，看不到脸时也能做到。这有望让行为数据的采集不再依赖可穿戴眼动仪。</p>
+      <p data-l="en">Our models predict where people look, from charts to everyday scenes. The latest recovers 3D gaze and body pose together from ordinary third-person images, even when the face is hidden. This could let robots learn from videos of people, and read a person's attention without a wearable eye tracker.</p>
+      <p data-l="zh">我们的模型预测人看向哪里，从图表到日常场景。最新工作从普通的第三人称图像中同时恢复三维视线与身体姿态，看不到脸时也能做到。这有望让机器人从人的视频中学习示范，并且不靠可穿戴眼动仪就能读懂人的注意力。</p>
     </div>
   </div>
   <div id="guess"></div>
   <div class="under">
     <p class="note"><b><span data-l="en">Where is each person looking? Click your guess to see the model's answer.</span><span data-l="zh">每个人在看哪里？点击你猜的位置，查看模型的答案。</span></b><br>
-      <i class="key" style="background:#e3122d"></i><span data-l="en">Model</span><span data-l="zh">模型预测</span> &emsp;<i class="key" style="background:#1d4ed8"></i><span data-l="en">Measured gaze</span><span data-l="zh">实测视线</span> &emsp;<i class="key" style="background:var(--sun)"></i><span data-l="en">Your guess</span><span data-l="zh">你的猜测</span></p>
+      <i class="key" style="background:#e3122d"></i><span data-l="en">Model</span><span data-l="zh">模型预测</span> &emsp;<i class="key" style="background:#1d4ed8"></i><span data-l="en">Measured gaze</span><span data-l="zh">实测视线</span> &emsp;<i class="key" style="background:#ffd45e"></i><span data-l="en">Your guess</span><span data-l="zh">你的猜测</span></p>
     <button class="act" id="reveal" type="button"></button>
   </div>
   <ul class="papers">
@@ -133,11 +144,13 @@
 <section class="area adapt band" id="interfaces">
   <div class="top">
   <div class="txt">
-    <h2><span data-l="en">Design adaptive interfaces</span><span data-l="zh">设计自适应界面</span></h2>
+    <h2><span data-l="en">Design adaptive interfaces and robots</span><span data-l="zh">设计自适应界面与机器人</span></h2>
     <p data-l="en">An AI that knows what you are attending to can offer the right help, or stay out of the way. We ask which signals it should use, and when it should adapt.</p>
     <p data-l="zh">如果 AI 知道你在关注什么，就能给出合适的帮助，或者不来打扰。我们研究它该依据哪些信号，又该在何时适应。</p>
     <p data-l="en">We also optimise chart designs automatically, guided by how people perceive them.</p>
+    <p data-l="en">We are now taking the same question to robots: when to step in, what to hand over and when to wait. If you work on robotics, <a href="join.html">join us</a>.</p>
     <p data-l="zh">我们也根据人的感知规律，自动优化图表设计。</p>
+    <p data-l="zh">我们正把同样的问题带向机器人：何时出手，递什么，何时等待。如果你做机器人方向，<a href="join.html">欢迎加入</a>。</p>
   </div>
   <div>
     <div class="editor" id="editor"></div>
@@ -174,18 +187,19 @@
 <script>
 {
 const $=i=>document.getElementById(i), root=document.documentElement, zh=()=>root.lang==='zh';
-// Opening scene: the object nearest the pointer is "attended": it gets the view frame and a hint.
+// Opening scene: the object nearest the pointer is "attended": it gets the view frame, a hint and the robot hand (x, y, angle).
 const things=[
-  {x:268,y:334,en:'You are on step 3 of 5.',zh:'你正在第 3 步，共 5 步。'},
-  {x:560,y:282,en:'The water boils in about a minute.',zh:'水大约一分钟后烧开。'},
-  {x:846,y:362,en:'The egg is nearly done. Turn the heat down.',zh:'鸡蛋快好了，把火调小。'},
-  {x:1240,y:360,en:'Next, slice the carrot.',zh:'下一步：切胡萝卜。'}];
+  {x:268,y:334,hand:[372,405,-35],en:'You are on step 3 of 5. Want me to read it out?',zh:'你在第 3 步，共 5 步。要我读出来吗？'},
+  {x:560,y:282,hand:[590,378,-20],en:'Almost boiling. I will pour when it is ready.',zh:'水快开了，好了我来倒。'},
+  {x:846,y:362,hand:[830,424,12],en:'The egg is nearly done. Shall I turn the heat down?',zh:'鸡蛋快好了，要我把火调小吗？'},
+  {x:1240,y:360,hand:[1290,420,-20],en:'The carrot is next. I will hold the board steady.',zh:'下一步切胡萝卜，我来按住菜板。'}];
 const scene=$('scene'), svg=scene.querySelector('svg'), tip=$('tip');
 let at=2;
 function attend(i){
   at=i;const t=things[i];
   things.forEach((q,k)=>{$('o'+k).setAttribute('aria-label',zh()?q.zh:q.en)});
   $('frame').style.transform=`translate(${t.x}px,${t.y}px)`;
+  $('hand').style.transform=`translate(${t.hand[0]}px,${t.hand[1]}px) rotate(${t.hand[2]}deg)`;
   tip.textContent=zh()?t.zh:t.en;
   const m=svg.getScreenCTM(), r=scene.getBoundingClientRect();
   const px=m.a*t.x+m.e-r.left, py=m.d*(t.y-126)+m.f-r.top;
