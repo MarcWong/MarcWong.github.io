@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attentive AI Lab (preview)</title>
+<meta name="claude:search" content="Draft homepage for a proposed research lab, Attentive AI Lab, on egocentric vision, human behaviour, visual attention and human-AI collaboration. Opens on an illustrated first-person kitchen scene that responds to the pointer, then walks through three research areas, each with something to try (a sharp-at-gaze image, a guess-the-gaze photo game, an adaptive code editor) and its papers, plus news. Separate pages list all publications, the members and how to apply. English or Chinese.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="draft band"><span data-l="en">Preview draft. This lab has not been established and is not an official page of any university.</span><span data-l="zh">预览草稿：该实验室尚未成立，本页不代表任何大学的官方页面。</span></div>
+
+<header class="hero">
+  <nav class="band">
+    <b>Attentive AI Lab</b>
+    <a href="#research"><span data-l="en">Research</span><span data-l="zh">研究</span></a>
+    <a href="publications.html"><span data-l="en">Publications</span><span data-l="zh">论文</span></a>
+    <a href="members.html"><span data-l="en">Members</span><span data-l="zh">成员</span></a>
+    <a href="#news"><span data-l="en">News</span><span data-l="zh">动态</span></a>
+    <a href="join.html"><span data-l="en">Join us</span><span data-l="zh">加入我们</span></a>
+    <button id="lang" type="button">中文</button>
+  </nav>
+  <div class="say band">
+    <h1><span data-l="en">See what people see.</span><span data-l="zh">看见人之所见</span></h1>
+    <div>
+      <b><span data-l="en">Enhanced Human-Computer Interaction with AI</span><span data-l="zh">用 AI 增强人机交互</span></b>
+      <p><span data-l="en">We study vision and behaviour from an egocentric view, to build AI that understands people.</span><span data-l="zh">我们从第一人称视角研究人的视觉与行为，让 AI 更懂人。</span></p>
+    </div>
+  </div>
+  <div class="scene" id="scene">
+    <svg viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice" role="group" aria-label="First-person view of a kitchen counter">
+      <rect y="215" width="1440" height="305" fill="#ffd45e"/><rect y="215" width="1440" height="12" fill="#fff" opacity=".45"/>
+      <g id="o0" tabindex="0" role="img">
+        <ellipse cx="262" cy="425" rx="150" ry="16" fill="#101c3d" opacity=".16"/>
+        <path d="M150 260 L350 236 L388 408 L176 432Z" fill="#fff"/><path d="M350 236 L388 408 L372 410 L336 238Z" fill="#d9deea"/>
+        <path d="M176 288l92-11" stroke="#ff5a36" stroke-width="13" stroke-linecap="round"/>
+        <path d="M182 322l138-16M188 350l142-17M194 378l104-12" stroke="#aab3c9" stroke-width="8" stroke-linecap="round"/>
+      </g>
+      <g id="o1" tabindex="0" role="img">
+        <ellipse cx="545" cy="388" rx="132" ry="18" fill="#101c3d" opacity=".18"/>
+        <path d="M462 210C470 110 600 104 622 206" fill="none" stroke="#101c3d" stroke-width="17" stroke-linecap="round"/>
+        <path d="M628 268C664 262 668 222 704 214L712 234C690 250 690 312 634 326Z" fill="#d8401f"/>
+        <path d="M456 214Q542 178 628 214L652 366Q542 404 432 366Z" fill="#ff5a36"/>
+        <path d="M584 200Q612 206 628 214L652 366Q622 379 586 385Z" fill="#d8401f"/>
+        <path d="M476 232Q466 290 460 344" stroke="#ffb7a2" stroke-width="13" stroke-linecap="round" fill="none"/>
+        <ellipse cx="542" cy="204" rx="58" ry="13" fill="#101c3d"/><circle cx="542" cy="184" r="13" fill="#101c3d"/>
+      </g>
+      <g id="o2" tabindex="0" role="img">
+        <ellipse cx="850" cy="412" rx="168" ry="54" fill="#101c3d" opacity=".16"/>
+        <path d="M958 420L1078 500" stroke="#101c3d" stroke-width="34" stroke-linecap="round"/><path d="M984 432L1072 491" stroke="#33447c" stroke-width="8" stroke-linecap="round"/>
+        <path d="M692 356Q700 440 846 442Q992 440 1000 356Z" fill="#0a1229"/>
+        <ellipse cx="846" cy="354" rx="156" ry="66" fill="#33447c"/><ellipse cx="846" cy="359" rx="138" ry="54" fill="#101c3d"/>
+        <path d="M768 356C762 322 812 318 838 326C880 312 934 330 926 360C934 390 880 398 852 388C820 404 764 390 768 356Z" fill="#fff"/>
+        <ellipse cx="846" cy="354" rx="35" ry="21" fill="#ffb000"/><ellipse cx="836" cy="347" rx="12" ry="5" fill="#ffe39a"/>
+      </g>
+      <g id="o3" tabindex="0" role="img">
+        <path d="M1092 300L1352 282L1400 424L1112 446Z" fill="#101c3d" opacity=".16"/>
+        <path d="M1086 290L1346 272L1392 408L1106 430Z" fill="#e58a3c"/><path d="M1106 430L1392 408V424L1106 446Z" fill="#b9641f"/>
+        <path d="M1130 366L1252 332Q1276 334 1268 356L1136 378Q1122 376 1130 366Z" fill="#ff5a36"/>
+        <path d="M1262 340C1286 312 1300 316 1306 324C1296 330 1306 338 1318 344C1300 352 1282 356 1266 352Z" fill="#2f9e57"/>
+        <path d="M1158 358l6 14M1186 350l6 16M1214 343l7 18" stroke="#d8401f" stroke-width="5" stroke-linecap="round"/>
+        <path d="M1150 398L1284 384L1276 402Q1210 412 1150 398Z" fill="#eef1f8"/><path d="M1284 392L1354 384" stroke="#101c3d" stroke-width="17" stroke-linecap="round"/>
+      </g>
+      <g id="frame" fill="none" stroke="#101c3d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M-172-86V-126H-132M132-126H172V-86M172 86V126H132M-132 126H-172V86"/>
+      </g>
+    </svg>
+    <div id="tip" aria-live="polite"></div>
+    <div class="note"><span data-l="en">Concept sketch. Your pointer stands in for gaze.</span><span data-l="zh">概念演示：用鼠标代替视线。</span></div>
+  </div>
+</header>
+
+<main>
+<section class="over band" id="research">
+  <p data-l="en">Where people look, how they move and what they do with their hands belong together. We analyse them from an egocentric view to understand attention and intention in everyday activities.</p>
+  <p data-l="zh">人看向哪里、身体如何移动、双手在做什么，三者密不可分。我们从第一人称视角将它们放在一起分析，理解人在日常活动中的注意力与意图。</p>
+  <ol>
+    <li><h3><a href="#perception"><span data-l="en">Understand perception</span><span data-l="zh">理解感知</span></a></h3>
+      <p data-l="en">How people perceive and process information.</p><p data-l="zh">人如何感知和处理信息。</p></li>
+    <li><h3><a href="#attention"><span data-l="en">Model attention</span><span data-l="zh">建模注意力</span></a></h3>
+      <p data-l="en">Computational models of human visual attention.</p><p data-l="zh">构建人类视觉注意力的计算模型。</p></li>
+    <li><h3><a href="#interfaces"><span data-l="en">Design adaptive interfaces</span><span data-l="zh">设计自适应界面</span></a></h3>
+      <p data-l="en">Human-centred interfaces that help people perform better and work smoothly with AI.</p><p data-l="zh">以人为中心的界面，提升用户表现，让人与 AI 顺畅协作。</p></li>
+  </ol>
+</section>
+
+<section class="area see band" id="perception">
+  <div class="top">
+  <div class="txt">
+    <h2><span data-l="en">Understand perception</span><span data-l="zh">理解感知</span></h2>
+    <p data-l="en">Eye tracking shows what people take in and what they miss. We use it to study how people read graphs in stereoscopic 3D, and how the question they have in mind changes where they look on a chart.</p>
+    <p data-l="zh">眼动追踪能揭示人看到了什么、漏掉了什么。我们用它研究人如何在立体三维中读图，以及带着不同问题看图表时，视线会如何变化。</p>
+  </div>
+  <div>
+    <div id="fovea">
+      <img src="img/zhang25_gd.png" width="2011" height="1173" alt="A participant's view of a node-link graph in stereoscopic 3D, with a question panel beside it">
+      <img src="img/zhang25_gd.png" width="2011" height="1173" alt="">
+    </div>
+    <div class="under">
+      <p class="note"><span data-l="en">We see sharply only near the point we look at. Move across this graph from our study to explore it that way.</span><span data-l="zh">人眼只在注视点附近看得清楚。在这张实验用图上移动，体验这种看图方式。</span></p>
+      <button class="act" id="whole" type="button" aria-pressed="false"></button>
+    </div>
+  </div>
+  </div>
+    <ul class="papers">
+      <li><strong>Understanding and Enhancing Stereoscopic 3D Graph Perception with Eye Tracking</strong><span class="by">Y. Wang§, L. Zhang§, T. Hüttner, Y. Zhang, W. Kerle-Malcharek, K. Klein, F. Schreiber, A. Bulling</span><div><em>TVCG 2026</em><a href="https://www.collaborative-ai.org/publications/wang26_tvcg.pdf">PDF</a><a href="https://collaborative-ai.org/publications/wang26_tvcg/">Project</a></div></li>
+    <li><strong>SalChartQA: Question-driven Saliency on Information Visualisations</strong><span class="by">Y. Wang, W. Wang, A. Abdelhafez, M. Elfares, Z. Hu, M. Bâce, A. Bulling</span><div><em>CHI 2024</em><a href="https://www.collaborative-ai.org/publications/wang24_chi.pdf">PDF</a><a href="https://collaborative-ai.org/publications/wang24_chi/">Project</a></div></li>
+    </ul>
+</section>
+
+<section class="area model band" id="attention">
+  <div class="top">
+    <h2><span data-l="en">Model attention</span><span data-l="zh">建模注意力</span></h2>
+    <div class="txt">
+      <p data-l="en">Our models predict where people look, from charts to everyday scenes. The latest recovers 3D gaze and body pose together from ordinary third-person images, even when the face is hidden. This could make behaviour data easier to collect without wearable eye trackers.</p>
+      <p data-l="zh">我们的模型预测人看向哪里，从图表到日常场景。最新工作从普通的第三人称图像中同时恢复三维视线与身体姿态，看不到脸时也能做到。这有望让行为数据的采集不再依赖可穿戴眼动仪。</p>
+    </div>
+  </div>
+  <div id="guess"></div>
+  <div class="under">
+    <p class="note"><b><span data-l="en">Where is each person looking? Click your guess to see the model's answer.</span><span data-l="zh">每个人在看哪里？点击你猜的位置，查看模型的答案。</span></b><br>
+      <i class="key" style="background:#e3122d"></i><span data-l="en">Model</span><span data-l="zh">模型预测</span> &emsp;<i class="key" style="background:#1d4ed8"></i><span data-l="en">Measured gaze</span><span data-l="zh">实测视线</span> &emsp;<i class="key" style="background:var(--sun)"></i><span data-l="en">Your guess</span><span data-l="zh">你的猜测</span></p>
+    <button class="act" id="reveal" type="button"></button>
+  </div>
+  <ul class="papers">
+    <li><strong>How Much Do Human Body Priors Inform 3D Gaze?</strong><span class="by">C. Jiao, X. Jin, Y. Wang, A. Bulling</span><div><em>arXiv 2026</em><a href="https://arxiv.org/abs/2612.26668">arXiv</a></div></li>
+    <li><strong>Scanpath Prediction on Information Visualisations</strong><span class="by">Y. Wang, M. Bâce, A. Bulling</span><div><em>TVCG 2023</em><a href="https://www.collaborative-ai.org/publications/wang23_tvcg.pdf">PDF</a><a href="https://collaborative-ai.org/publications/wang23_tvcg/">Project</a></div></li>
+  </ul>
+</section>
+
+<section class="area adapt band" id="interfaces">
+  <div class="top">
+  <div class="txt">
+    <h2><span data-l="en">Design adaptive interfaces</span><span data-l="zh">设计自适应界面</span></h2>
+    <p data-l="en">An AI that knows what you are attending to can offer the right help, or stay out of the way. We ask which signals it should use, and when it should adapt.</p>
+    <p data-l="zh">如果 AI 知道你在关注什么，就能给出合适的帮助，或者不来打扰。我们研究它该依据哪些信号，又该在何时适应。</p>
+    <p data-l="en">We also optimise chart designs automatically, guided by how people perceive them.</p>
+    <p data-l="zh">我们也根据人的感知规律，自动优化图表设计。</p>
+  </div>
+  <div>
+    <div class="editor" id="editor"></div>
+    <p class="note"><span data-l="en">Concept sketch. Point at a line and the assistant responds to it.</span><span data-l="zh">概念演示：指向某一行，助手会针对它回应。</span></p>
+  </div>
+  </div>
+    <ul class="papers">
+      <li><strong>ChartOptimiser: Task-driven Optimisation of Chart Designs</strong><span class="by">Y. Wang, J. Pan, D. Shi, Z. Hu, A. Oulasvirta, A. Bulling</span><div><em>arXiv 2025</em><a href="https://arxiv.org/abs/2504.10180">arXiv</a></div></li>
+      <li><strong>ADAPT: Adaptive Developer–AI Programming Tools</strong><span class="by"><span data-l="en">A workshop we co-organised on AI that responds to a developer's attention and cognitive load</span><span data-l="zh">我们联合组织的研讨会，探讨能感知开发者注意力与认知负荷的 AI</span></span><div><em>MUM 2026</em><a href="https://adapt-workshop.github.io/2026/"><span data-l="en">Workshop</span><span data-l="zh">研讨会</span></a></div></li>
+    </ul>
+</section>
+
+<section class="news band" id="news">
+  <div class="top">
+    <h2><span data-l="en">News</span><span data-l="zh">动态</span></h2>
+    <dl>
+      <div><dt>2027</dt><dd><span data-l="en">Yao serves as Short Paper Chair for ETRA 2027 and Associate Chair for CHI 2027.</span><span data-l="zh">王尧担任 ETRA 2027 短文主席及 CHI 2027 程序委员（AC）。</span></dd></div>
+      <div><dt>Dec 2026</dt><dd><span data-l="en">New preprint on recovering 3D gaze from human body priors.</span><span data-l="zh">新预印本：利用人体先验恢复三维视线。</span></dd></div>
+      <div><dt>2026</dt><dd><span data-l="en">Our study of graph perception in stereoscopic 3D appears in IEEE TVCG.</span><span data-l="zh">立体三维图感知研究发表于 IEEE TVCG。</span></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="call band">
+  <div>
+    <h2><span data-l="en">Join us</span><span data-l="zh">加入我们</span></h2>
+    <p><span data-l="en">We welcome Master's, PhD and postdoc applicants.</span><span data-l="zh">欢迎申请硕士生、博士生和博士后。</span></p>
+  </div>
+  <a class="cta" href="join.html"><span data-l="en">How to apply</span><span data-l="zh">查看申请要求</span><span aria-hidden="true">→</span></a>
+</section>
+</main>
+<footer class="band"><span>Attentive AI Lab</span><a href="https://github.com/marcwong">GitHub</a><span>§ <span data-l="en">equal contribution</span><span data-l="zh">共同贡献</span></span></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i), root=document.documentElement, zh=()=>root.lang==='zh';
+// Opening scene: the object nearest the pointer is "attended": it gets the view frame and a hint.
+const things=[
+  {x:268,y:334,en:'You are on step 3 of 5.',zh:'你正在第 3 步，共 5 步。'},
+  {x:560,y:282,en:'The water boils in about a minute.',zh:'水大约一分钟后烧开。'},
+  {x:846,y:362,en:'The egg is nearly done. Turn the heat down.',zh:'鸡蛋快好了，把火调小。'},
+  {x:1240,y:360,en:'Next, slice the carrot.',zh:'下一步：切胡萝卜。'}];
+const scene=$('scene'), svg=scene.querySelector('svg'), tip=$('tip');
+let at=2;
+function attend(i){
+  at=i;const t=things[i];
+  things.forEach((q,k)=>{$('o'+k).setAttribute('aria-label',zh()?q.zh:q.en)});
+  $('frame').style.transform=`translate(${t.x}px,${t.y}px)`;
+  tip.textContent=zh()?t.zh:t.en;
+  const m=svg.getScreenCTM(), r=scene.getBoundingClientRect();
+  const px=m.a*t.x+m.e-r.left, py=m.d*(t.y-126)+m.f-r.top;
+  tip.style.transform=`translate(${Math.max(12,Math.min(r.width-232,px-110))}px,${Math.max(-60,py-tip.offsetHeight-12)}px)`;
+}
+function look(e){
+  const x=(e.clientX-svg.getScreenCTM().e)/svg.getScreenCTM().a;
+  const i=things.reduce((b,t,k)=>Math.abs(t.x-x)<Math.abs(things[b].x-x)?k:b,0);
+  if(i!==at)attend(i);
+}
+scene.addEventListener('pointermove',look);scene.addEventListener('pointerdown',look);
+things.forEach((t,k)=>$('o'+k).addEventListener('focus',()=>attend(k)));
+const ro=new ResizeObserver(()=>attend(at));ro.observe(scene);
+
+// Editor sketch for adaptive interfaces.
+const code=[
+  ['function total(items) {','Adds up a list of items. Want a test for an empty list?','计算一组商品的总价。要为空列表写个测试吗？'],
+  ['  let sum = 0;','Looks fine. I will stay quiet.','这行没问题，我先不打扰。'],
+  ['  for (const it of items)','Runs once for each item in the list.','对列表里的每件商品执行一次。'],
+  ['    sum += it.price * it.qty;','If qty is missing, the total becomes NaN. Add a default?','如果缺少 qty，总价会变成 NaN。要加默认值吗？'],
+  ['  return sum.toFixed(2);','You keep coming back here: toFixed returns text, not a number.','你多次回看这一行：toFixed 返回的是文本，不是数字。'],
+  ['}','','']];
+const ed=$('editor'), say=document.createElement('p');let line=4;
+code.slice(0,5).forEach(([c],i)=>{const b=document.createElement('button');b.type='button';b.textContent=c;['pointerenter','focus','click'].forEach(v=>b.addEventListener(v,()=>pick(i)));ed.append(b)});
+say.setAttribute('aria-live','polite');ed.append(say);
+function pick(i){line=i;ed.querySelectorAll('button').forEach((b,k)=>b.classList.toggle('on',k===i));say.textContent=code[i][zh()?2:1]}
+
+// Perception: only the area around the pointer is sharp.
+const fov=$('fovea');
+function gazeAt(e){const b=fov.getBoundingClientRect();fov.style.setProperty('--x',(e.clientX-b.left)/b.width*100+'%');fov.style.setProperty('--y',(e.clientY-b.top)/b.height*100+'%')}
+fov.addEventListener('pointermove',gazeAt);fov.addEventListener('pointerdown',gazeAt);
+function wholeLabel(){const on=fov.classList.contains('all');$('whole').setAttribute('aria-pressed',on);$('whole').textContent=on?(zh()?'恢复注视视角':'Back to gaze view'):(zh()?'显示整张图':'Show the whole image')}
+$('whole').onclick=()=>{fov.classList.toggle('all');wholeLabel()};
+
+// Attention: guess the gaze, then compare with model (m) and measurement (t).
+// Arrow end points are read from Figure 3 of the paper, in 452 x 588 image pixels.
+const people=[
+  {s:[170,139],m:[131,278],t:[142,259],e:'2.4°',en:'Person seen from behind beside a table',zh:'桌旁背对镜头的人'},
+  {s:[181,134],m:[202,318],t:[194,286],e:'3.0°',en:'Person holding a bowl at a counter',zh:'在台前端着碗的人'},
+  {s:[256,56],m:[388,78],t:[368,73],e:'1.1°',en:'Person seen from behind in a library',zh:'图书馆里背对镜头的人'},
+  {s:[406,91],m:[429,231],t:[442,207],e:'8.9°',en:'Person leaning beside a bookshelf',zh:'书架旁俯身的人'}];
+const arrow=(a,b,c,w=9)=>{const k=Math.atan2(b[1]-a[1],b[0]-a[0]),h=q=>[b[0]-26*Math.cos(k+q),b[1]-26*Math.sin(k+q)].join(' ');
+  return `<path d="M${a.join(' ')}L${b.join(' ')}M${h(.5)}L${b.join(' ')}L${h(-.5)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`};
+const cards=people.map((q,k)=>{
+  const b=document.createElement('button');b.type='button';
+  b.innerHTML=`<img src="img/gaze${k+1}-in.jpg" alt=""><img class="out" src="img/gaze${k+1}-out.jpg" alt=""><svg viewBox="0 0 452 588" aria-hidden="true"><g class="ans">${arrow(q.s,q.t,'#1d4ed8',17)}${arrow(q.s,q.m,'#e3122d',7)}</g><g class="mine"></g></svg><span></span>`;
+  const mine=b.querySelector('.mine'), at=e=>{const r=b.getBoundingClientRect();return[(e.clientX-r.left)/r.width*452,(e.clientY-r.top)/r.height*588]};
+  const aim=e=>{mine.innerHTML=arrow(q.s,at(e),'#ffd45e')};
+  b.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!b.classList.contains('on'))aim(e)});
+  b.addEventListener('pointerleave',()=>{if(!b.classList.contains('on'))mine.innerHTML=''});
+  b.addEventListener('click',e=>{const on=b.classList.toggle('on');if(on&&e.detail)aim(e);else mine.innerHTML='';guessLabels()});
+  $('guess').append(b);return b});
+function guessLabels(){
+  cards.forEach((b,k)=>{const on=b.classList.contains('on'),q=people[k],t=on?(zh()?`模型误差 ${q.e}`:`Model error ${q.e}`):(zh()?'猜一猜':'Your guess?');
+    b.lastElementChild.textContent=t;b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',`${zh()?q.zh:q.en}. ${t}`)});
+  $('reveal').textContent=cards.every(b=>b.classList.contains('on'))?(zh()?'重新开始':'Start again'):(zh()?'显示全部答案':'Show all answers');
+}
+$('reveal').onclick=()=>{const all=cards.every(b=>b.classList.contains('on'));cards.forEach(b=>{b.classList.toggle('on',!all);if(all)b.querySelector('.mine').innerHTML=''});guessLabels()};
+cards[0].classList.add('on');
+
+document.addEventListener('lang',()=>{attend(at);pick(line);wholeLabel();guessLabels()});
+}
+</script>
+<script src="site.js"></script>
+</body>
+</html>

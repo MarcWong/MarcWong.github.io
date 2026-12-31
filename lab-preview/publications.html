@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publications, Attentive AI Lab (preview)</title>
+<meta name="claude:search" content="Draft publications page of a proposed research lab, Attentive AI Lab. Papers grouped by year, newest first, each with venue, figure, authors, PDF and website links, BibTeX to copy and citation count. English or Chinese.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="draft band"><span data-l="en">Preview draft. This lab has not been established and is not an official page of any university.</span><span data-l="zh">预览草稿：该实验室尚未成立，本页不代表任何大学的官方页面。</span></div>
+
+<header class="hero">
+  <nav class="band">
+    <b><a href="index.html">Attentive AI Lab</a></b>
+    <a href="index.html#research"><span data-l="en">Research</span><span data-l="zh">研究</span></a>
+    <a href="publications.html" aria-current="page"><span data-l="en">Publications</span><span data-l="zh">论文</span></a>
+    <a href="members.html"><span data-l="en">Members</span><span data-l="zh">成员</span></a>
+    <a href="index.html#news"><span data-l="en">News</span><span data-l="zh">动态</span></a>
+    <a href="join.html"><span data-l="en">Join us</span><span data-l="zh">加入我们</span></a>
+    <button id="lang" type="button">中文</button>
+  </nav>
+  <div class="call band">
+    <div>
+      <h1><span data-l="en">Publications</span><span data-l="zh">论文</span></h1>
+      <p><span data-l="en">§ marks equal contribution, * marks Yao Wang as corresponding author. Citation counts are from Google Scholar, 31 December 2026.</span><span data-l="zh">§ 表示共同贡献，* 表示王尧为通讯作者。引用数来自 Google Scholar，截至 2026 年 12 月 31 日。</span></p>
+    </div>
+    <a class="cta" href="https://scholar.google.com/citations?user=X8je0QsAAAAJ">Google Scholar<span aria-hidden="true">→</span></a>
+  </div>
+</header>
+
+<main class="band pubs" id="list">
+</main>
+
+<footer class="band"><span>Attentive AI Lab</span><a href="https://github.com/marcwong">GitHub</a></footer>
+<dialog class="lightbox" id="viewer" closedby="any" aria-labelledby="caption">
+  <button type="button" id="close">&times;</button>
+  <button type="button" id="prev">&lsaquo;</button>
+  <figure><img id="large" alt=""><figcaption id="caption"></figcaption></figure>
+  <button type="button" id="next">&rsaquo;</button>
+</dialog>
+
+<script src="papers.js"></script>
+<script src="publications.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
